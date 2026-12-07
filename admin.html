@@ -132,7 +132,7 @@ h1{font-size:clamp(29px,3.4vw,42px);margin:8px 0}
   <label for="token">Код администратора</label>
     <div class="field"><div class="code"><input id="token" type="password" placeholder="Код администратора" required autocomplete="current-password" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"><button type="button" id="tokenToggle" class="plain" aria-label="Показать код" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button type="button" id="tokenPaste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m0 8h8m-8 4h6"/></svg> Вставить</button></div>
   <label class="check"><input id="remember" type="checkbox">Запомнить вход на этом устройстве</label>
-  <button class="primary wide" id="enter">Войти в панель <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  <button type="button" class="primary wide" id="enter">Войти в панель <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
   <div class="status" role="status" id="authMsg"></div>
   <small>При включённом запоминании код хранится в браузере до выхода. Используй эту опцию только на личном устройстве.</small>
  </form>
@@ -390,10 +390,13 @@ $('confirmAction').onclick=()=>{
   if(body)mutate('decision',body,body.status==='blocked'?'Тестировщик заблокирован.':body.status==='approved'?'Доступ предоставлен.':'Заявка перенесена в отклонённые.');
 };
 bindCode('token','authMsg');
-$('login').onsubmit=e=>{
-  e.preventDefault();const key=$('token').value.trim();
-  if(key)load(key,true);else note('authMsg','Введи код администратора.','bad');
-};
+function enterPanel(e){
+  if(e)e.preventDefault();
+  const key=$('token').value.trim();
+  if(key)load(key,true).catch(()=>note('authMsg','Ошибка входа. Обнови страницу.','bad'));else note('authMsg','Введи код администратора.','bad');
+}
+$('login').onsubmit=enterPanel;
+$('enter').onclick=enterPanel;
 for(const t of tabs)$(t).onclick=()=>selectTab(t);
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>selectTab(b.dataset.tab,b.dataset.tab==='feedback');
 $('onlyOpen').onchange=$('search').oninput=render;
