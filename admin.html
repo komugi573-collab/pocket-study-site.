@@ -150,6 +150,7 @@ h1{font-size:clamp(29px,3.4vw,42px);margin:8px 0}
    <button id="pending">Новые <span></span></button>
    <button id="approved">Одобренные <span></span></button>
    <button id="rejected">Отклонённые <span></span></button>
+   <button id="blocked">Заблокированные <span></span></button>
    <button id="feedback">Обращения <span></span></button>
   </nav>
   <div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" aria-label="Поиск по псевдониму" placeholder="Поиск по псевдониму" autocomplete="off"></div>
@@ -239,8 +240,8 @@ async function copy(id,msg){
   try{await navigator.clipboard.writeText(value);if(el.value===value)note(msg,'Код скопирован.','good')}
   catch{if(el.value===value){el.focus();el.select();note(msg,'Код выделен. Выберите «Копировать».')}}
 }
-const sessionKey='ps-admin-session',tabs=['pending','approved','rejected','feedback'];
-const emptyTitle={pending:'Новых заявок нет',approved:'Нет одобренных заявок',rejected:'Нет отклонённых заявок',feedback:'Обращений пока нет'};
+const sessionKey='ps-admin-session',tabs=['pending','approved','rejected','blocked','feedback'];
+const emptyTitle={pending:'Новых заявок нет',approved:'Нет одобренных заявок',rejected:'Нет отклонённых заявок',blocked:'Нет заблокированных тестировщиков',feedback:'Обращений пока нет'};
 const drafts=new Map();
 let token='',tab='pending',epoch=0,seq=0,loading=false,writing=false,apps=[],tickets=null,action=null;
 const nameOf=x=>x.nickname||x.beta_applications?.nickname||'Тестировщик';
@@ -297,7 +298,8 @@ function who(x,details){
 function application(x){
   const card=elem('article','panel application'),buttons=elem('div','actions');
   card.append(who(x,x.android==='unknown'?'Версия Android не указана':'Android '+x.android));
-  for(const [status,title] of [['approved','Одобрить'],['rejected',x.status==='approved'?'Отозвать доступ':'Отклонить']]){
+  const choices=x.status==='blocked'?[['approved','Разблокировать']]:[['approved','Одобрить'],['rejected',x.status==='approved'?'Отозвать доступ':'Отклонить'],...(x.status==='approved'?[['blocked','Заблокировать']]:[])];
+  for(const [status,title] of choices){
     if(status===x.status)continue;
     const yes=status==='approved',full=yes&&approved()>=5;
     const b=elem('button',yes?'primary small':'danger small',full?'Нет мест':title);
@@ -306,7 +308,7 @@ function application(x){
       if(writing||loading)return;
       action={id:x.id,status};
       $('question').textContent=title+'?';
-      $('detail').textContent=nameOf(x)+' · '+(yes?'Тестировщик получит доступ к Pocket AI и займёт одно место.':x.status==='approved'?'Код Pocket AI перестанет работать. Место освободится.':'Заявка перейдёт в отклонённые. Доступ к Pocket AI не откроется.');
+      $('detail').textContent=nameOf(x)+' · '+(status==='blocked'?'Персональный код перестанет работать. Место освободится.':yes?'Тестировщик получит доступ к Pocket AI и займёт одно место.':x.status==='approved'?'Код Pocket AI перестанет работать. Место освободится.':'Заявка перейдёт в отклонённые. Доступ к Pocket AI не откроется.');
       $('confirmAction').textContent=title;$('confirmAction').className=yes?'primary':'danger';
       $('confirm').showModal();
     };
@@ -385,7 +387,7 @@ $('cancel').onclick=()=>$('confirm').close();
 $('confirm').onclose=()=>{action=null};
 $('confirmAction').onclick=()=>{
   const body=action;action=null;$('confirm').close();
-  if(body)mutate('decision',body,body.status==='approved'?'Заявка одобрена.':'Заявка перенесена в отклонённые.');
+  if(body)mutate('decision',body,body.status==='blocked'?'Тестировщик заблокирован.':body.status==='approved'?'Доступ предоставлен.':'Заявка перенесена в отклонённые.');
 };
 bindCode('token','authMsg');
 $('login').onsubmit=e=>{
