@@ -1,1 +1,407 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POCKET STUDY Admin</title><style>body{background:#0b101b;color:#edf4ff;font:16px system-ui;max-width:760px;margin:auto;padding:24px}input,button{font:inherit;padding:12px;border-radius:12px;border:1px solid #536585;margin:5px;background:#18243b;color:white}article{padding:18px;border:1px solid #536585;border-radius:16px;margin:12px 0}button{cursor:pointer}button[aria-pressed=true]{background:#3659a5;border-color:#a8c7ff}nav{margin:12px 0}nav[hidden]{display:none}*{box-sizing:border-box}body{max-width:960px;padding:20px;background:radial-gradient(ellipse at top,#182944,#090e19 65%);min-height:100vh}h1{font-size:clamp(26px,5vw,40px);letter-spacing:-.04em;margin:12px 0}h2{font-size:20px;margin:0 0 8px}p{color:#b4c3db}article{background:#121d30;border-color:#30415c;padding:20px}button{background:#243b60;border-color:#405b82;font-weight:650}button:disabled{opacity:.5}button:hover{border-color:#a8c7ff}input,textarea{max-width:100%}#login{background:#121d30;padding:18px;border-radius:20px}#login label{display:block;color:#b4c3db;font-size:14px}#token{width:min(100%,360px)}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}#stats div{background:#152239;border:1px solid #30415c;border-radius:16px;padding:12px;font-size:13px;color:#b4c3db}#stats strong{display:block;font-size:25px;color:#fff}nav{display:flex;flex-wrap:wrap;gap:4px}#toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#search{flex:1;min-width:120px}[hidden]{display:none!important}.eyebrow{font-size:12px;letter-spacing:.16em;color:#a8c7ff}#msg{min-height:24px}textarea{border-radius:12px;border:1px solid #536585} @media(max-width:480px){body{padding:12px}button{padding:10px;font-size:14px}article{padding:14px}#stats div{padding:9px}}</style><div class="eyebrow">POCKET STUDY / ADMIN</div><h1>Управление ЗБТ</h1><p>Заявки, тестировщики и обратная связь</p><form id="login"><input type="password" id="token" placeholder="Пароль администратора" required autocomplete="current-password"><button type="button" id="tokenPaste" style="padding:10px 14px;font-size:14px">Вставить</button><small id="tokenPasteStatus" role="status"></small><button type="button" id="tokenToggle" aria-pressed="false" style="padding:10px 14px;font-size:14px">Показать код</button><button>Войти</button><label><input type="checkbox" id="remember"> Запомнить вход на этом устройстве</label><small>Код сохраняется в браузере до выхода. Используйте только на личном устройстве.</small></form><section id="dashboard" hidden><div id="stats"><div>Свободные места<strong id="free">—</strong></div><div>На рассмотрении<strong id="waiting">—</strong></div><div>Одобрено<strong id="accepted">—</strong></div></div><div id="toolbar"><input id="search" placeholder="Поиск по псевдониму"><button id="refresh" type="button">Обновить</button><button id="logout" type="button">Выйти</button></div></section><p id="msg" role="status"></p><nav id="tabs" hidden><button type="button" id="pending">Новые</button><button type="button" id="approved">Одобренные</button><button type="button" id="rejected">Отклонённые</button><button type="button" id="feedback">Обращения</button></nav><main id="list"></main><script>const $=id=>document.getElementById(id);let token='',tab='pending',epoch=0,request=0;for(const t of ['pending','approved','rejected'])$(t).onclick=()=>{tab=t;load()};async function api(path,body={}){const r=await fetch('https://pocket-study-api-production.up.railway.app/beta/'+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error);return d}async function load(){const seq=++request,session=epoch;try{if(tab==="feedback"){await loadFeedback();return;} $("feedback").setAttribute("aria-pressed","false");const d=await api('admin');if(seq!==request||session!==epoch)return;$('dashboard').hidden=false;$('login').hidden=true;$('accepted').textContent=d.applications.filter(a=>a.status==='approved').length;$('free').textContent=Math.max(0,5-Number($('accepted').textContent));$('waiting').textContent=d.applications.filter(a=>a.status==='pending').length;$('list').replaceChildren();$('tabs').hidden=false;for(const t of ['pending','approved','rejected']){$(t).textContent=({pending:'Новые',approved:'Одобренные',rejected:'Отклонённые'})[t]+' ('+d.applications.filter(a=>a.status===t).length+')';$(t).setAttribute('aria-pressed',String(t===tab))}const visible=d.applications.filter(a=>a.status===tab&&a.nickname.toLowerCase().includes($('search').value.trim().toLowerCase()));$('msg').textContent=visible.length?'Заявок: '+visible.length:'В этом разделе нет заявок';for(const a of visible){const card=document.createElement('article');const title=document.createElement('h2');title.textContent=a.nickname;const p=document.createElement('p');p.textContent='Android '+a.android+' · '+({pending:'На рассмотрении',approved:'Одобрена',rejected:'Отклонена'})[a.status]+' · '+new Date(a.created_at).toLocaleString();card.append(title,p);for(const [status,label] of [['approved','Одобрить'],['rejected','Отклонить']]){if(status===a.status)continue;const b=document.createElement('button');b.textContent=label;b.onclick=async()=>{b.disabled=true;try{const result=await api('decision',{id:a.id,status});if(!result.updated)throw Error('Заявка не обновлена');await load()}catch(e){$('msg').textContent=e.message;b.disabled=false}};card.append(b)}$('list').append(card)}}catch(e){if(session!==epoch||seq!==request)return;$('list').replaceChildren();$('msg').textContent='Ошибка: '+e.message;if(e.message==='Unauthorized')logout()}}$('login').onsubmit=e=>{e.preventDefault();token=$('token').value.trim();$('token').value='';try{if($('remember').checked)localStorage.setItem('ps-admin-session',token);else localStorage.removeItem('ps-admin-session')}catch{}load()};$('feedback').onclick=()=>{tab='feedback';load()};async function loadFeedback(){const session=epoch,seq=request;const d=await api('feedback-admin');if(tab!=='feedback'||session!==epoch||seq!==request)return;$('list').replaceChildren();$('feedback').setAttribute('aria-pressed','true');for(const t of ['pending','approved','rejected'])$(t).setAttribute('aria-pressed','false');$('msg').textContent='Обращений: '+d.items.length;for(const x of d.items.filter(x=>(x.beta_applications?.nickname||'').toLowerCase().includes($('search').value.trim().toLowerCase()))){const a=document.createElement('article'),h=document.createElement('h2'),p=document.createElement('p'),t=document.createElement('textarea'),b=document.createElement('button');h.textContent=x.beta_applications?.nickname||'Тестировщик';p.textContent=x.message;p.style.whiteSpace='pre-wrap';t.value=x.reply||'';t.maxLength=1000;t.placeholder='Ответ разработчика';t.style.cssText='width:95%;min-height:90px;background:#18243b;color:white;padding:10px;font:inherit';b.textContent='Отправить ответ';b.onclick=async()=>{b.disabled=true;try{const r=await api('feedback-reply',{id:x.id,reply:t.value});if(!r.updated)throw Error('Ответ не сохранён');$('msg').textContent='Ответ сохранён'}catch(e){$('msg').textContent=e.message}finally{b.disabled=false}};a.append(h,p,t,b);$('list').append(a)}};function logout(){document.getElementById('token').type='password';document.getElementById('tokenToggle').textContent='Показать код';document.getElementById('tokenToggle').setAttribute('aria-pressed','false');epoch++;request++;token='';try{localStorage.removeItem('ps-admin-session')}catch{}$('login').hidden=false;$('dashboard').hidden=true;$('tabs').hidden=true;$('list').replaceChildren();$('token').value='';$('search').value='';$('msg').textContent='Вы вышли из панели';tab='pending'}$('logout').onclick=logout;$('refresh').onclick=load;let searchTimer;$('search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{if(token)load()},300)};try{token=localStorage.getItem('ps-admin-session')||'';if(token){$('remember').checked=true;load()}}catch{}document.getElementById('tokenToggle').addEventListener('click',()=>{const f=document.getElementById('token'),b=document.getElementById('tokenToggle');const show=f.type==='password';f.type=show?'text':'password';b.textContent=show?'Скрыть код':'Показать код';b.setAttribute('aria-pressed',String(show));f.focus()});document.getElementById('tokenPaste').onclick=async()=>{const f=document.getElementById('token'),s=document.getElementById('tokenPasteStatus');try{const v=await navigator.clipboard.readText();if(!v.trim()){s.textContent='Буфер пуст';return}f.value=v.trim();s.textContent='Код вставлен';}catch{f.focus();s.textContent='Удерживайте поле и выберите «Вставить».'}};</script></html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101018">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-9YUwSuAESmn7TCdZNgq8HSUtUQxxxjREO+vmDdvRhPQ='; style-src 'sha256-AiVkx/yUCtsqWsqkj2c7tBpflFrWBrQNUe03YbgdXTc='; connect-src https://pocket-study-api-production.up.railway.app; img-src data:">
+<meta name="robots" content="noindex,nofollow">
+<title>Панель ЗБТ — Pocket Study</title>
+<style>:root{color-scheme:dark;--bg:#101018;--panel:#191923;--field:#101019;--line:#31313f;--text:#f8f7ff;--muted:#b9b8ca;--purple:#baa8ff;--ink:#1c1439;--mint:#74e9c1;--red:#ffadbc;--r:20px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1120px,calc(100% - 96px));margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:#101018ed}
+.bar,.row,.brand,.actions,button,.btn,.check,.eyebrow,.between,.nav{display:flex;align-items:center;gap:12px}
+.between,.bar{justify-content:space-between}
+.bar{min-height:82px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.8px;gap:10px;white-space:nowrap}
+.brand svg{width:38px;height:38px}
+.nav{gap:30px;font-size:14px;font-weight:600;color:var(--muted)}
+a{color:inherit;text-decoration:none}
+a:hover{color:white}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.045em}
+h2{font-size:clamp(27px,3.1vw,36px);font-weight:750}
+h3{font-size:20px;letter-spacing:-.025em}
+p,small,.hint{color:var(--muted)}
+small,.hint{font-size:14px;line-height:1.55}
+svg.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+button,input,textarea,.btn{font:inherit;color:inherit}
+button,.btn{justify-content:center;display:inline-flex;padding:13px 21px;min-height:48px;gap:9px;line-height:1.3;border:1px solid #414150;background:#20202c;border-radius:13px;font-weight:650;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
+button:hover:not(:disabled),.btn:hover{background:#2a2a39;border-color:#66667c}
+button.primary,.btn.primary{background:var(--purple);border-color:transparent;color:var(--ink);font-weight:750}
+button.primary:hover:not(:disabled),.btn.primary:hover{background:#cbbdff}
+button:disabled{cursor:default;opacity:.55}
+.small{min-height:42px;font-size:14px;padding:10px 15px;border-radius:11px}
+.plain{background:transparent;border-color:transparent;color:var(--purple)}
+.wide{width:100%}
+.iconbox{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:#30294c;color:var(--purple)}
+.iconbox .ico{width:23px;height:23px}
+.panel,dialog{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:28px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--purple);gap:9px}
+.actions{flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+input,textarea{border:1px solid #4c4c61;background:var(--field);border-radius:12px;min-height:49px;padding:12px 14px;min-width:0;width:100%;line-height:1.45}
+input::placeholder,textarea::placeholder{color:#9999af;opacity:1}
+textarea{display:block;min-height:110px;resize:vertical}
+input[type=checkbox]{width:19px;height:19px;min-height:0;flex:none;margin:0;accent-color:var(--purple)}
+label,.label{display:block;font-weight:650;font-size:15px;margin:0 0 8px}
+.check{font-size:14px;font-weight:450;color:var(--muted);cursor:pointer;margin:14px 0 19px;gap:9px}
+.code{position:relative}
+.code input{padding-right:50px}
+.code button{position:absolute;top:50%;right:4px;transform:translateY(-50%);padding:0;width:42px;min-height:41px;color:var(--muted)}
+.code input[type=text],.receipt{font-family:ui-monospace,monospace;letter-spacing:.02em}
+.field{display:flex;gap:8px}
+.field .code{flex:1;min-width:0}
+.status{font-size:15px;overflow-wrap:anywhere;color:var(--muted)}
+.status:not(:empty){margin-top:14px}
+.good{color:var(--mint)}
+.bad{color:var(--red)}
+.lilac{color:var(--purple)}
+.sep{border:0;border-top:1px solid var(--line);margin:24px 0}
+footer{border-top:1px solid var(--line);margin-top:64px;padding:25px 0 36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+dialog{margin:auto;color:inherit;width:min(470px,calc(100% - 24px));max-height:92dvh;overflow:auto;box-shadow:0 28px 90px #0009;border-color:#434356}
+dialog::backdrop{background:#05050cd4;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+dialog h2{font-size:26px}
+.close{padding:0;width:40px;min-height:40px;flex:none}
+@media(max-width:850px){.wrap{width:calc(100% - 48px)}.nav{gap:16px}.bar{min-height:72px}.panel{padding:22px}}
+@media(max-width:600px){.wrap{width:calc(100% - 36px)}.nav>a:not(.btn){display:none}.bar{min-height:68px;gap:6px}.brand{font-size:18px;gap:7px}.brand svg{width:32px;height:32px}.bar .btn,.bar button{padding:9px 11px;min-height:40px;font-size:13px;gap:6px}.bar .ico{width:17px;height:17px}.panel,dialog{padding:19px;border-radius:18px}.field>.btn,.field>button{padding:10px 12px;font-size:14px}.field>button .ico{display:none}.row{gap:8px}footer{margin-top:36px}.actions{gap:10px}.check{font-size:13px}button,.btn{padding:13px 16px}}
+@media(max-width:360px){.bar .btn .ico{display:none}.brand{font-size:16px}.wrap{width:calc(100% - 28px)}.field{flex-wrap:wrap}.field .code{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.code button[aria-pressed=true]{color:var(--mint)}
+.code button[aria-pressed=true]::after{content:"";position:absolute;width:23px;height:2px;background:currentColor;transform:rotate(-45deg)}
+#gate{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:calc(100svh - 83px);padding:44px 0 80px;background:radial-gradient(ellipse 50% 65% at 50% 43%,#33275a88,transparent)}
+#login{width:min(480px,100%);min-width:0;padding:34px;box-shadow:0 20px 70px #0002;border-color:#3e394f}
+#login .iconbox{width:54px;height:54px;border-radius:16px;margin-bottom:22px}
+h1{font-size:clamp(29px,3.4vw,42px);margin:8px 0}
+#login h1{font-size:34px}
+#login p{font-size:15px;margin-bottom:27px}
+#login small{display:block;font-size:13px;border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+#dashboard{padding:42px 0 80px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 32px}
+#stats button{display:grid;grid-template-columns:1fr auto;justify-items:start;gap:10px;padding:20px;background:var(--panel);border-color:var(--line);border-radius:17px;font-size:14px;text-align:left;font-weight:500;color:var(--muted)}
+#stats button:hover{border-color:var(--purple);background:#211f30}
+#stats strong{font-size:32px;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+#stats .ico{color:var(--purple)}
+#stats button:nth-child(3) .ico,#stats button:first-child strong{color:var(--mint)}
+#stats button:last-child .ico{color:#ffd58b}
+.tools{flex-wrap:wrap;gap:16px;margin-bottom:20px}
+#tabs{display:flex;gap:5px;flex-wrap:wrap}
+#tabs button{gap:9px;font-size:14px;min-height:44px;padding:11px 13px;border:1px solid transparent;background:transparent;color:var(--muted)}
+#tabs button:hover{background:var(--panel)}
+#tabs button[aria-pressed=true]{color:#dfd5ff;background:#31294b;border-color:#4e436d}
+#tabs span{font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}
+.search{position:relative;flex:1;max-width:325px;min-width:min(250px,100%)}
+.search input{background:var(--panel);min-height:45px;padding:11px 10px 11px 43px;font-size:15px;border-color:#3d3d4a}
+.search .ico{position:absolute;left:14px;top:13px;color:var(--muted)}
+#list{display:grid;gap:12px;margin-top:18px}
+#list article{padding:20px 22px}
+.application,.who,.meta{display:flex;align-items:center;gap:16px}
+.application{justify-content:space-between;flex-wrap:wrap}
+.who{min-width:0;gap:14px}
+.who>div{min-width:0}
+.who h3{font-size:18px;overflow-wrap:anywhere}
+.meta{font-size:14px;margin-top:6px;gap:4px 14px;flex-wrap:wrap}
+.avatar{flex:none;width:44px;height:44px;background:#30294c;color:#cfc3ff;font-size:18px;display:grid;place-items:center;border-radius:50%;font-weight:750}
+.danger{color:var(--red);background:#38222f;border-color:#573044}
+#empty{text-align:center;padding:46px 18px;border-style:dashed}
+#empty .iconbox{margin:auto auto 16px}
+#empty h2{font-size:23px}
+#empty p{font-size:15px;margin:9px auto 0}
+#confirm p{margin:16px 0 24px;overflow-wrap:anywhere}
+#confirm .actions{justify-content:flex-end}
+.message{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--purple);padding-left:14px;color:var(--text);margin:18px 0}
+#list textarea{margin:10px 0}
+#list .between{flex-wrap:wrap}
+@media(max-width:850px){#stats{grid-template-columns:1fr 1fr;gap:10px}.search{max-width:none;flex-basis:100%}.top{align-items:flex-start;flex-wrap:wrap}#dashboard{padding-top:26px}}
+@media(max-width:650px){#login{padding:24px 19px}#gate{min-height:0;padding:38px 0}#login h1{font-size:29px}.bar:has(#logout:not([hidden])) a.btn{display:none}#tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}#tabs button{background:var(--panel);font-size:13px;padding:10px 6px;gap:5px}#stats{margin:20px 0}#stats button{padding:13px;gap:6px;font-size:13px}#stats strong{font-size:26px}#stats .ico{width:17px;height:17px}#list article{padding:16px}.application .actions{width:100%}.application .actions button{flex:1;padding:11px 8px}.meta{font-size:13px}.who{gap:10px}.avatar{width:38px;height:38px}.top .row{width:100%;justify-content:space-between}.tools{gap:12px}}
+</style>
+</head><body>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Pocket Study, главная"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#baa8ff"/><path d="M8 12.5Q13 11 20 15Q27 11 32 12.5V28Q27 27 20 30Q13 27 8 28Z" fill="#211942"/><path d="M20 15V30" stroke="#baa8ff" stroke-width="1.8"/><path d="M26 3q.6 5 5 5.5Q26.6 9 26 14q-.6-5-5-5.5Q25.4 8 26 3" fill="#211942"/></svg>Pocket Study</a><div class="row"><a class="btn small" href="./">Сайт ЗБТ <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a><button id="logout" class="small" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg> Выйти</button></div></div></header>
+<main class="wrap">
+<section id="gate">
+ <form id="login" class="panel">
+  <span class="iconbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg></span>
+  <h1>Панель ЗБТ</h1>
+  <p>Вход для администратора Pocket Study</p>
+  <label for="token">Код администратора</label>
+    <div class="field"><div class="code"><input id="token" type="password" placeholder="Код администратора" required autocomplete="current-password" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go"><button type="button" id="tokenToggle" class="plain" aria-label="Показать код" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button type="button" id="tokenPaste"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2m0 8h8m-8 4h6"/></svg> Вставить</button></div>
+  <label class="check"><input id="remember" type="checkbox">Запомнить вход на этом устройстве</label>
+  <button class="primary wide" id="enter">Войти в панель <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  <div class="status" role="status" id="authMsg"></div>
+  <small>При включённом запоминании код хранится в браузере до выхода. Используй эту опцию только на личном устройстве.</small>
+ </form>
+</section>
+<section id="dashboard" hidden>
+ <div class="between top"><div><div class="eyebrow">Pocket Study / ЗБТ</div><h1>Панель тестирования</h1></div><div class="row"><small id="updated"></small><button class="small" id="refresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M4 9a8.5 8.5 0 0 1 15.5-2L20 10M4 14l.5 3A8.5 8.5 0 0 0 20 15"/></svg> Обновить</button></div></div>
+ <div id="stats">
+  <button data-tab="approved"><span>Свободно мест</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 2c2 1 3.5 3 3.5 6"/></svg><strong id="free">—</strong></button>
+  <button data-tab="pending"><span>Новые заявки</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14 6 4h12l3 10v6H3Zm0 0h5l2 3h4l2-3h5"/></svg><strong id="waiting">—</strong></button>
+  <button data-tab="approved"><span>Одобрено</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg><strong id="accepted">—</strong></button>
+  <button data-tab="feedback"><span>Без ответа</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a8 8 0 0 1-2-6c0-5 4-8 9-8s9 3 9 8-4 8-9 8a10 10 0 0 1-4-.7L3 21ZM8 9h8m-8 4h5"/></svg><strong id="unanswered">—</strong></button>
+ </div>
+ <div class="between tools">
+  <nav id="tabs" aria-label="Разделы панели">
+   <button id="pending">Новые <span></span></button>
+   <button id="approved">Одобренные <span></span></button>
+   <button id="rejected">Отклонённые <span></span></button>
+   <button id="feedback">Обращения <span></span></button>
+  </nav>
+  <div class="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" id="search" aria-label="Поиск по псевдониму" placeholder="Поиск по псевдониму" autocomplete="off"></div>
+ </div>
+ <label class="check" id="filter" hidden><input type="checkbox" id="onlyOpen">Только без ответа</label>
+ <p id="warning" class="status bad" role="status"></p>
+ <p id="msg" class="status" role="status"></p>
+ <div id="list"></div>
+ <div id="empty" class="panel" hidden><span class="iconbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14 6 4h12l3 10v6H3Zm0 0h5l2 3h4l2-3h5"/></svg></span><h2 id="emptyTitle"></h2><p id="emptyHelp"></p></div>
+</section>
+</main>
+<dialog id="confirm" aria-labelledby="question">
+ <h2 id="question">Подтверди действие</h2><p id="detail"></p>
+ <div class="actions"><button id="cancel">Отмена</button><button id="confirmAction" class="primary">Подтвердить</button></div>
+</dialog>
+
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const apiRoot='https://pocket-study-api-production.up.railway.app/beta/';
+const read=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+function save(k,v){
+  try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);return true}
+  catch{return false}
+}
+function note(id,msg='',tone=''){
+  const el=$(id);
+  el.textContent=msg;
+  el.classList.toggle('bad',tone==='bad');
+  el.classList.toggle('good',tone==='good');
+}
+function elem(tag,css='',value=''){
+  const n=document.createElement(tag);
+  n.className=css;
+  n.textContent=value;
+  return n;
+}
+const when=iso=>new Date(iso).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+async function api(path,body={},token){
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),path==='apply'?45000:20000);
+  try{
+    const headers={'Content-Type':'application/json'};
+    if(token)headers.Authorization='Bearer '+token;
+    const r=await fetch(apiRoot+path,{method:'POST',headers,body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
+    const data=await r.json().catch(()=>null);
+    if(!r.ok||!data||typeof data!=='object'){
+      const errors={400:'Проверьте введённые данные.',401:'Код администратора не подошёл.',403:'Для этого действия нужно одобрение заявки.',404:'Заявка не найдена. Проверьте код и регистр букв.',413:'Слишком длинное сообщение.',429:'Слишком много запросов. Попробуйте чуть позже.'};
+      const ru=typeof data?.error==='string'&&/[а-яё]/i.test(data.error);
+      throw Object.assign(new Error(ru?data.error:errors[r.status]||'Сервер временно недоступен. Попробуйте ещё раз.'),{status:r.status,retry:Number(data?.retryAfter)||0});
+    }
+    return data;
+  }catch(e){
+    if(e.status)throw e;
+    throw new Error(e.name==='AbortError'?'Сервер долго не отвечает. Попробуйте ещё раз.':'Нет связи с сервером. Проверьте интернет и повторите попытку.');
+  }finally{clearTimeout(timer)}
+}
+function mask(id){
+  $(id).type='password';
+  $(id+'Toggle').setAttribute('aria-pressed','false');
+  $(id+'Toggle').setAttribute('aria-label','Показать код');
+}
+function bindCode(id,msg){
+  const input=$(id),toggle=$(id+'Toggle'),paste=$(id+'Paste');
+  let rev=0;
+  input.addEventListener('input',()=>rev++);
+  toggle.onclick=()=>{
+    const show=input.type==='password';
+    input.type=show?'text':'password';
+    toggle.setAttribute('aria-pressed',String(show));
+    toggle.setAttribute('aria-label',show?'Скрыть код':'Показать код');
+    input.focus();
+  };
+  paste.onclick=async()=>{
+    const n=++rev;
+    try{
+      const value=(await navigator.clipboard.readText()).trim();
+      if(rev!==n||!paste.getClientRects().length||input.disabled)return;
+      if(!value){note(msg,'Буфер обмена пуст.');return}
+      input.value=value;
+      input.dispatchEvent(new Event('input',{bubbles:true}));
+      note(msg,'Код вставлен.','good');
+    }catch{if(rev===n&&paste.getClientRects().length){input.focus();note(msg,'Удерживайте поле и выберите «Вставить».')}}
+  };
+}
+async function copy(id,msg){
+  const el=$(id),value=el.value;
+  if(!value)return;
+  try{await navigator.clipboard.writeText(value);if(el.value===value)note(msg,'Код скопирован.','good')}
+  catch{if(el.value===value){el.focus();el.select();note(msg,'Код выделен. Выберите «Копировать».')}}
+}
+const sessionKey='ps-admin-session',tabs=['pending','approved','rejected','feedback'];
+const emptyTitle={pending:'Новых заявок нет',approved:'Нет одобренных заявок',rejected:'Нет отклонённых заявок',feedback:'Обращений пока нет'};
+const drafts=new Map();
+let token='',tab='pending',epoch=0,seq=0,loading=false,writing=false,apps=[],tickets=null,action=null;
+const nameOf=x=>x.nickname||x.beta_applications?.nickname||'Тестировщик';
+const count=status=>apps.filter(x=>x.status===status).length;
+const unanswered=x=>!x.reply?.trim();
+const approved=()=>count('approved');
+function setLoading(b){
+  loading=b;$('remember').disabled=b;$('refresh').disabled=$('enter').disabled=$('token').disabled=$('tokenPaste').disabled=b;
+  $('refresh').setAttribute('aria-busy',String(b));
+}
+function logout(msg='Выход выполнен.',tone='',forget=true){
+  epoch++;seq++;token='';apps=[];tickets=null;drafts.clear();writing=false;action=null;tab='pending';
+  if($('confirm').open)$('confirm').close();
+  if(forget)save(sessionKey,'');
+  setLoading(false);
+  $('gate').hidden=false;$('dashboard').hidden=$('logout').hidden=true;
+  $('list').replaceChildren();$('empty').hidden=true;
+  for(const id of ['detail','question','updated','free','accepted','unanswered','waiting'])$(id).textContent='';
+  $('search').value=$('token').value='';$('remember').checked=$('onlyOpen').checked=false;
+  $('token').dispatchEvent(new Event('input'));mask('token');note('msg');note('warning');note('authMsg',msg,tone);
+}
+function selectTab(t,filter=false){
+  if(tab!==t)$('search').value='';
+  tab=t;$('onlyOpen').checked=filter;note('msg');render();
+}
+function render(){
+  const list=$('list'),isFeed=tab==='feedback',q=$('search').value.trim().toLocaleLowerCase('ru');
+  list.replaceChildren();
+  $('free').textContent=Math.max(0,5-approved())+' / 5';
+  $('accepted').textContent=approved();$('waiting').textContent=count('pending');
+  $('unanswered').textContent=tickets?tickets.filter(unanswered).length:'—';
+  $('filter').hidden=!isFeed;
+  for(const t of tabs){
+    $(t).setAttribute('aria-pressed',String(t===tab));
+    $(t).querySelector('span').textContent=t==='feedback'?(tickets?.length??'—'):count(t);
+  }
+  const rows=(isFeed?tickets||[]:apps).filter(x=>(isFeed?(!$('onlyOpen').checked||unanswered(x)):x.status===tab)&&nameOf(x).toLocaleLowerCase('ru').includes(q));
+  if(isFeed)rows.sort((a,b)=>Number(unanswered(b))-Number(unanswered(a)));
+  $('empty').hidden=Boolean(rows.length);
+  if(!rows.length){
+    const missing=isFeed&&!tickets;
+    $('emptyTitle').textContent=missing?'Нет связи с обращениями':q?'Ничего не найдено':isFeed&&$('onlyOpen').checked?'Все обращения обработаны':emptyTitle[tab];
+    $('emptyHelp').textContent=missing?'Нажми «Обновить», чтобы повторить запрос.':q?'Попробуй другой псевдоним.':tab==='pending'?'Здесь появятся новые заявки с сайта ЗБТ.':'Можно выбрать другой раздел.';
+  }
+  for(const x of rows)list.append(isFeed?ticket(x):application(x));
+  $('refresh').disabled=loading||writing;
+}
+function who(x,details){
+  const n=nameOf(x),row=elem('div','who'),box=elem('div');
+  const meta=elem('p','meta');
+  meta.append(elem('span','',details),elem('span','',when(x.created_at)));
+  box.append(elem('h3','',n),meta);row.append(elem('span','avatar',Array.from(n)[0].toUpperCase()),box);return row;
+}
+function application(x){
+  const card=elem('article','panel application'),buttons=elem('div','actions');
+  card.append(who(x,x.android==='unknown'?'Версия Android не указана':'Android '+x.android));
+  for(const [status,title] of [['approved','Одобрить'],['rejected',x.status==='approved'?'Отозвать доступ':'Отклонить']]){
+    if(status===x.status)continue;
+    const yes=status==='approved',full=yes&&approved()>=5;
+    const b=elem('button',yes?'primary small':'danger small',full?'Нет мест':title);
+    b.disabled=writing||full||loading;
+    b.onclick=()=>{
+      if(writing||loading)return;
+      action={id:x.id,status};
+      $('question').textContent=title+'?';
+      $('detail').textContent=nameOf(x)+' · '+(yes?'Тестировщик получит доступ к Pocket AI и займёт одно место.':x.status==='approved'?'Код Pocket AI перестанет работать. Место освободится.':'Заявка перейдёт в отклонённые. Доступ к Pocket AI не откроется.');
+      $('confirmAction').textContent=title;$('confirmAction').className=yes?'primary':'danger';
+      $('confirm').showModal();
+    };
+    buttons.append(b);
+  }
+  card.append(buttons);return card;
+}
+function ticket(x){
+  const a=elem('article','panel'),t=elem('textarea'),b=elem('button','primary small',unanswered(x)?'Отправить ответ':'Сохранить ответ'),line=elem('div','between'),counter=elem('small');
+  a.append(who(x,unanswered(x)?'Без ответа':'Ответ отправлен'),elem('p','message',x.message));
+  t.value=drafts.get(x.id)??x.reply??'';t.maxLength=1000;t.placeholder='Ответ разработчика';t.setAttribute('aria-label','Ответ для '+nameOf(x));
+  function validate(){counter.textContent=t.value.length+' / 1000';b.disabled=loading||writing||!t.value.trim()||t.value.trim()===(x.reply||'').trim()}
+  t.oninput=()=>{drafts.set(x.id,t.value);validate()};validate();
+  b.onclick=()=>{if(!b.disabled)mutate('feedback-reply',{id:x.id,reply:t.value.trim()},'Ответ сохранён.')};
+  line.append(counter,b);a.append(t,line);return a;
+}
+async function load(key=token,login=false,confirmation=''){
+  if(!key||loading||writing)return;
+  const id=++seq,session=epoch,remember=$('remember').checked;
+  setLoading(true);
+  if(login)note('authMsg','Проверяем код…');
+  else{note('msg','Обновляем данные…');render()}
+  try{
+    const data=await api('admin',{},key);
+    if(id!==seq||session!==epoch)return;
+    if(!Array.isArray(data.applications))throw Error('Сервер не вернул список заявок.');
+    if(login){
+      token=key;$('token').value='';mask('token');$('gate').hidden=true;
+      $('dashboard').hidden=$('logout').hidden=false;note('authMsg');
+      const ok=save(sessionKey,remember?key:'');
+      if(!ok&&remember){$('remember').checked=false;confirmation='Браузер не разрешил сохранить вход.'}
+    }
+    apps=data.applications;render();note('warning');
+    $('updated').textContent='Заявки · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+    try{
+      const feed=await api('feedback-admin',{},key);
+      if(id!==seq||session!==epoch)return;
+      if(!Array.isArray(feed.items))throw Error();
+      tickets=feed.items;
+    }catch(e){
+      if(id!==seq||session!==epoch)return;
+      if(e.status===401)throw e;
+      tickets=null;note('warning','Не удалось загрузить обращения. Обнови панель.','bad');
+    }
+    note('msg',confirmation,confirmation?'good':'');
+    if(apps.length>=100||tickets?.length>=100)note('warning','Сервер возвращает до 100 записей в каждом разделе. Счётчики отражают загруженные записи.','bad');
+  }catch(e){
+    if(session!==epoch||id!==seq)return;
+    if(e.status===401){logout('Код не подошёл. Введи код администратора ещё раз.','bad');return}
+    if(login&&!token)note('authMsg',e.message,'bad');
+    else note('msg',(confirmation?confirmation+' ':'')+'Показаны последние загруженные данные. '+e.message,'bad');
+  }finally{if(session===epoch&&id===seq){setLoading(false);if(token)render()}}
+}
+async function mutate(path,body,confirmation){
+  if(!token||loading||writing)return;
+  const n=epoch;writing=true;note('msg','Сохраняем…');render();
+  try{
+    const r=await api(path,body,token);
+    if(n!==epoch)return;
+    if(!r.updated)throw Error('Запись не найдена. Обнови панель.');
+    if(path==='decision'){
+      const x=apps.find(a=>a.id===body.id);if(x)x.status=body.status;
+      $('search').value='';
+    }else{
+      const x=tickets?.find(a=>a.id===body.id);if(x)x.reply=body.reply;
+      if(drafts.get(body.id)?.trim()===body.reply)drafts.delete(body.id);
+    }
+    writing=false;await load(token,false,confirmation);
+  }catch(e){
+    if(n!==epoch)return;
+    if(e.status===401){logout('Войди в панель ещё раз.','bad');return}
+    writing=false;note('msg',e.message,'bad');render();
+  }
+}
+$('cancel').onclick=()=>$('confirm').close();
+$('confirm').onclose=()=>{action=null};
+$('confirmAction').onclick=()=>{
+  const body=action;action=null;$('confirm').close();
+  if(body)mutate('decision',body,body.status==='approved'?'Заявка одобрена.':'Заявка перенесена в отклонённые.');
+};
+bindCode('token','authMsg');
+$('login').onsubmit=e=>{
+  e.preventDefault();const key=$('token').value.trim();
+  if(key)load(key,true);else note('authMsg','Введи код администратора.','bad');
+};
+for(const t of tabs)$(t).onclick=()=>selectTab(t);
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>selectTab(b.dataset.tab,b.dataset.tab==='feedback');
+$('onlyOpen').onchange=$('search').oninput=render;
+$('logout').onclick=()=>logout();
+$('refresh').onclick=()=>load();
+window.addEventListener('storage',e=>{if((e.key===sessionKey||e.key===null)&&$('remember').checked&&e.newValue!==token)logout('Вход изменён в другой вкладке.','',false)});
+function restore(){
+  const key=read(sessionKey);
+  if(key){$('remember').checked=true;$('token').value=key;load(key,true)}
+}
+restore();
+</script>
+</body></html>
