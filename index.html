@@ -86,7 +86,8 @@ h1{font-size:clamp(52px,6.45vw,82px);letter-spacing:-.063em;line-height:1.03;fon
 .start .actions>*{min-height:54px}
 .availability,#places,.privacy,.rule{display:flex;align-items:center;gap:12px}
 .availability{margin-top:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
-#places{gap:4px}
+.intro .feedback-notice{margin-top:12px;font-size:12px;line-height:1.5;color:#9393a6;max-width:420px}
+#places{display:grid;grid-template-columns:repeat(10,18px);gap:4px;max-width:100%}
 #places span{width:18px;height:7px;border-radius:3px;background:#414154}
 #places .open{background:var(--mint)}
 #timer,#cooldown{font-variant-numeric:tabular-nums;color:var(--purple);font-size:14px}
@@ -142,7 +143,7 @@ li a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
   <div class="eyebrow"><i></i>Закрытый бета-тест</div>
   <h1>Тестируй<br><span class="lilac">Pocket Study</span></h1>
   <p>Повторяй школьные темы, задавай вопросы Pocket AI и рассказывай, что улучшить в приложении для Android.</p>
-  <div style="margin-top:14px;font-size:13px;line-height:1.5;opacity:.8;max-width:420px">После одобрения заявки ты сможешь отправлять обращения об ошибках и предлагать улучшения через личный кабинет.</div>
+  <div class="feedback-notice">После одобрения заявки можно сообщать об ошибках и предлагать улучшения через личный кабинет.</div>
  </div>
  <svg class="cover" viewBox="0 0 530 440" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
