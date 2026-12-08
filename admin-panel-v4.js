@@ -101,7 +101,7 @@ function selectTab(t,filter=false){
 function render(){
   const list=$('list'),isFeed=tab==='feedback',q=$('search').value.trim().toLocaleLowerCase('ru');
   list.replaceChildren();
-  $('free').textContent=Math.max(0,5-approved())+' / 5';
+  $('free').textContent=Math.max(0,20-approved())+' / 20';
   $('accepted').textContent=approved();$('waiting').textContent=count('pending');
   $('unanswered').textContent=tickets?tickets.filter(unanswered).length:'—';
   $('filter').hidden=!isFeed;
@@ -132,7 +132,7 @@ function application(x){
   const choices=x.status==='blocked'?[['approved','Разблокировать']]:[['approved','Одобрить'],['rejected',x.status==='approved'?'Отозвать доступ':'Отклонить'],...(x.status==='approved'?[['blocked','Заблокировать']]:[])];
   for(const [status,title] of choices){
     if(status===x.status)continue;
-    const yes=status==='approved',full=yes&&approved()>=5;
+    const yes=status==='approved',full=yes&&approved()>=20;
     const b=elem('button',yes?'primary small':'danger small',full?'Нет мест':title);
     b.disabled=writing||full||loading;
     b.onclick=()=>{
