@@ -7,17 +7,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; connect-src https://pocket-study-api-production.up.railway.app https://challenges.cloudflare.com; img-src data:">
 <meta name="description" content="Подай заявку на тестирование Pocket Study для Android, проверь статус и получи доступ к Pocket AI.">
 <title>Pocket Study — закрытый бета-тест для Android</title>
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=orbit-dec">
 </head><body>
-<header><div class="wrap bar"><a class="brand" href="./" aria-label="Pocket Study, главная"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#baa8ff"/><path d="M8 12.5Q13 11 20 15Q27 11 32 12.5V28Q27 27 20 30Q13 27 8 28Z" fill="#211942"/><path d="M20 15V30" stroke="#baa8ff" stroke-width="1.8"/><path d="M26 3q.6 5 5 5.5Q26.6 9 26 14q-.6-5-5-5.5Q25.4 8 26 3" fill="#211942"/></svg>Pocket Study</a><nav class="nav" aria-label="Навигация"><a href="#steps">Как участвовать</a><a href="#limits">Условия</a><a class="btn small" href="#cabinet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg> Мой кабинет</a></nav></div></header>
+<header><div class="wrap bar"><a class="brand" href="./" aria-label="Pocket Study, главная"><svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#baa8ff"/><path d="M8 12.5Q13 11 20 15Q27 11 32 12.5V28Q27 27 20 30Q13 27 8 28Z" fill="#211942"/><path d="M20 15V30" stroke="#baa8ff" stroke-width="1.8"/><path d="M26 3q.6 5 5 5.5Q26.6 9 26 14q-.6-5-5-5.5Q25.4 8 26 3" fill="#211942"/></svg>Pocket Study</a><nav class="nav" aria-label="Навигация"><a href="#steps">Как участвовать</a><a href="#limits">Условия</a><a href="#manager-hours">Менеджер</a><a class="btn small" href="#cabinet"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg> Мой кабинет</a></nav></div></header>
 <main class="wrap">
 <section class="hero">
  <div class="intro">
   <div class="eyebrow"><i></i>Закрытый бета-тест</div>
-  <h1>Тестируй<br><span class="lilac">Pocket Study</span></h1>
-  <p>Повторяй школьные темы, задавай вопросы Pocket AI и рассказывай, что улучшить в приложении для Android.</p>
-  <div class="feedback-notice">После одобрения заявки можно сообщать об ошибках и предлагать улучшения через личный кабинет.</div>
-  <div class="feedback-notice"><a href="./guide.html">Как получить доступ к Pocket AI? — подробная инструкция</a></div>
+  <h1>Попробуй<br><span class="lilac">Pocket Study</span></h1>
+  <p>Повторяй темы, разбирай задачи с Pocket AI и помогай улучшать приложение для Android.</p>
  </div>
  <svg class="cover" viewBox="0 0 530 440" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -34,7 +32,7 @@
 <ellipse cx="265" cy="220" rx="264" ry="214" fill="url(#halo)"/>
 <path fill="url(#grid)" mask="url(#gridmask)" d="M0 0H530V440H0z"/>
 <g stroke="#b49bff" stroke-width="1.5"><ellipse cx="266" cy="222" rx="245" ry="76" transform="rotate(-23 266 222)" stroke-opacity=".43" stroke-dasharray="5 7"/><path d="M44 320c-17-44 78-123 194-171s231-70 249-28" stroke-opacity=".5"/></g>
-<g transform="translate(150 94) rotate(-14 115 138) skewX(5)">
+<g class="book-float"><g transform="translate(150 94) rotate(-14 115 138) skewX(5)">
  <rect x="-9" y="23" width="216" height="262" rx="17" fill="#6543ca" stroke="#361e88" stroke-width="3"/>
  <path d="M3 239H197V275H3Q-16 259 3 239" fill="url(#paper)"/>
  <path d="M10 257H197M9 264H197M24 270H197" stroke="#9486cb" stroke-width="1.3"/>
@@ -60,7 +58,7 @@
 <circle cx="474" cy="112" r="6" fill="#b9a0ff"/><circle cx="78" cy="261" r="5" fill="#ffdc91"/>
 <g stroke="#bda7ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(85 356) rotate(-14)"><path d="M0-12h6L13 2 24-32h36M32-16l18 19m0-19L32 3"/></g>
 <g stroke="#74e9c1" stroke-width="4" stroke-linecap="round" transform="translate(429 364) rotate(12)"><path d="M-4-24Q-2-28 4-28H28M6-28Q6-9 2 0M19-28V-6Q19 2 26-2" transform="translate(0 0) scale(.85)"/></g>
-</svg>
+</g></svg>
 
  <div class="start">
   <div class="actions"><button id="join" class="primary" aria-haspopup="dialog">Участвовать в ЗБТ <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><a id="activeCab" class="btn primary" href="#cabinet" hidden>Моя заявка <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="btn" href="./pocketstudy_2.4.apk" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Скачать APK 2.4</a></div>
@@ -68,11 +66,18 @@
   <div class="status" id="timer" role="timer"></div>
  </div>
 </section>
-<section id="steps"><h2>Как участвовать</h2><ol>
+<section id="steps"><div class="between step-title"><h2>Как участвовать</h2><a href="./guide.html">Инструкция по Pocket AI <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="quick-support" href="#manager-hours">Менеджер ↓</a></div><ol>
  <li><div class="between"><span class="iconbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 4 4M4 20l5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15Z"/></svg></span><span>01</span></div><h3>Подай заявку</h3><p>Укажи псевдоним и версию Android. Контактные данные не нужны.</p></li>
  <li><div class="between"><span class="iconbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="M12 12 21 3m-4 4 3 3m-6 0 2 2"/></svg></span><span>02</span></div><h3>Сохрани код заявки</h3><p>Скопируй 16 символов после отправки. По этому коду можно <a href="#cabinet">проверить статус</a>.</p></li>
  <li><div class="between"><span class="iconbox"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4"/></svg></span><span>03</span></div><h3>Открой Pocket AI</h3><p>После одобрения скопируй из кабинета код с PS- и вставь его в настройках Pocket AI.</p></li>
 </ol></section>
+<section id="manager-hours" class="panel support" aria-labelledby="support-title">
+ <div><h2 id="support-title">График менеджера</h2>
+ <a class="btn telegram" href="https://t.me/managerkomar" target="_blank" rel="noopener noreferrer" aria-label="Написать @managerkomar в Telegram"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 2 10.5q-2 1 .4 1.8l4.7 1.5 11-7-8.8 8.5 7.1 5.2q1.7 1.1 2.1-.9L22 4q.3-1.6-1-1Z"/></svg>@managerkomar <span aria-hidden="true"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a></div>
+ <div class="week"><div class="hours"><strong>14:00–19:00</strong><span>Екатеринбург · UTC+5</span></div>
+ <div class="days"><b>Пн</b><b>Вт</b><span>Ср</span><b>Чт</b><span>Пт</span><b>Сб</b><span>Вс</span></div>
+ <p>Рабочие дни — пн, вт, чт, сб.<br>Выходные — ср, пт, вс.</p></div>
+</section>
 <div class="lower">
 <section class="panel" id="cabinet">
  <div class="between"><h2>Кабинет тестировщика</h2><button id="forgetCode" class="small" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg> Выйти</button></div>
@@ -109,17 +114,10 @@
  <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 20a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m2 2c2 1 3.5 3 3.5 6"/></svg><div><b>20 мест</b><p>Участие бесплатное. Доступ к ИИ открывается после одобрения.</p></div></div>
  <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><div><b>25 минут</b><p>Минимальный интервал между заявками. Если заявка уже на рассмотрении, проверь статус.</p></div></div>
  <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4"/></svg><div><b>До 15 запросов в сутки</b><p>На каждого тестировщика с персональным кодом POCKET AI. Общий лимит сервера – 100 запросов в сутки. Лимиты обновляются в 00:00 по Москве. Проверяй ответы ИИ.</p></div></div>
- <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a8 8 0 0 1-2-6c0-5 4-8 9-8s9 3 9 8-4 8-9 8a10 10 0 0 1-4-.7L3 21ZM8 9h8m-8 4h5"/></svg><div><b>3 обращения за 24 часа</b><p>После одобрения в кабинете появится форма связи и ответы разработчика.</p></div></div>
- <div class="rule" id="manager-hours">
-  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
-  <div><b>График менеджера</b>
-   <p>Пн, вт, чт, сб · <strong class="lilac">14:00–19:00</strong><br>Ср, пт, вс — выходные</p>
-   <p>Время Екатеринбурга (UTC+5)</p>
-  </div>
- </div>
+ <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a8 8 0 0 1-2-6c0-5 4-8 9-8s9 3 9 8-4 8-9 8a10 10 0 0 1-4-.7L3 21ZM8 9h8m-8 4h5"/></svg><div><b>3 обращения за 24 часа</b><p>После одобрения заявки в кабинете можно сообщать об ошибках, предлагать улучшения и читать ответы разработчика.</p></div></div>
 </section>
 </div></main>
-<footer><div class="wrap"><span>© 2026 Pocket Study</span><a href="./pocketstudy_2.4.apk" download>Android · APK 2.4 · 8,7 МБ ↓</a> <a href="./privacy.html">Политика конфиденциальности</a></div></footer>
+<footer><div class="wrap"><a href="#manager-hours">График менеджера ↑</a><span>© 2026 Pocket Study</span><a href="./pocketstudy_2.4.apk" download>Android · APK 2.4 · 8,7 МБ ↓</a> <a href="./privacy.html">Политика конфиденциальности</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle">
  <div class="between"><h2 id="modalTitle">Заявка на участие</h2><button class="close plain" aria-label="Закрыть" id="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <form id="apply">
