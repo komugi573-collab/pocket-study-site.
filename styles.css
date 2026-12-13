@@ -125,3 +125,74 @@ li a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:601px) and (max-width:720px){.nav>a:not(.btn){display:none}}
 @media(min-width:411px) and (max-width:475px){.start .actions>*{font-size:13px}}
 @media(max-width:359px){.hero .cover{width:32%;top:50px}.intro h1{font-size:9vw}}
+
+/* Pocket Study • Orbit */
+:root{--bg:#0c0c18;--panel:#17172b;--field:#0e0e20;--line:#34334c;--muted:#c2c2d9;--purple:#c4b1ff;--r:24px}
+body{background:radial-gradient(ellipse 54% 540px at 74% 260px,#49258d44,transparent),radial-gradient(ellipse 600px 500px at 0 930px,#17595524,transparent),var(--bg)}
+header,footer{background:#10101ec9;border-color:#ffffff16}
+.brand svg{filter:drop-shadow(0 3px 10px #7956ff55)}
+.nav .btn,.telegram{background:#292244;border-color:#a385ff60;color:#d7caff}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#c6b4ff66 1px,transparent 1.2px);background-size:25px 25px;mask-image:radial-gradient(ellipse 42% 55% at 78% 48%,#0007,transparent)}
+.hero h1 .lilac,.guide h1{background:linear-gradient(115deg,#eee7ff,#b79aff 56%,#8ee8fe);background-clip:text;-webkit-background-clip:text;color:transparent}
+.hero .eyebrow{display:inline-flex;padding:7px 13px;margin:0;border-radius:28px;background:#63ffcd0c;border:1px solid #70f6d02b}
+.cover{filter:drop-shadow(0 18px 20px #08051560)}
+button.primary,.btn.primary{background:linear-gradient(110deg,#cebaff,#ac91ff);box-shadow:0 6px 26px #8453ff35,inset 0 1px #ffffff60}
+#places .open{box-shadow:0 0 9px #66ecc536}
+.panel,dialog,#steps li{background:linear-gradient(145deg,#1c1c33,#141424);box-shadow:inset 0 1px #ffffff08,0 12px 30px #05040f30}
+.step-title{flex-wrap:wrap}
+.step-title a{font-size:14px;color:var(--purple);font-weight:650}
+#steps li{--accent:181,146,255;background:radial-gradient(ellipse at 0 0,rgba(var(--accent),.14),transparent 80%),#151526;border-color:rgba(var(--accent),.24)}
+#steps li:nth-child(2){--accent:96,228,202}
+#steps li:nth-child(3){--accent:255,194,106}
+#steps .iconbox{border:1px solid rgba(var(--accent),.25)}
+#steps li .between>span+span{font-size:24px;color:rgba(var(--accent),.8);letter-spacing:-.04em}
+.support{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:center;margin-bottom:20px;background:radial-gradient(ellipse 56% 160% at 0 0,#492f82aa,transparent),linear-gradient(110deg,#1c1934,#141629);border-color:#584788}
+.support h2{font-size:clamp(23px,2.45vw,29px)}
+.telegram{margin-top:15px;padding:10px 15px;background:#242346}
+.telegram span{color:#afa3eb}
+.week{min-width:0}
+.hours,.days{display:flex;gap:6px;align-items:center}
+.hours{justify-content:space-between;flex-wrap:wrap}
+.hours strong{font-size:22px;letter-spacing:-.03em}
+.hours span,.week p{font-size:14px;color:var(--muted)}
+.days{margin:10px 0}
+.days>*{flex:1;text-align:center;padding:8px 0;border:1px solid var(--line);border-radius:11px;background:#101022;color:var(--muted);font-size:14px}
+.days b{background:#1b383b;color:#87ffdc;border-color:#69efcb47}
+#cabinet{background:radial-gradient(ellipse at 0 0,#7153ce26,transparent 70%),var(--panel)}
+#limits .rule+.rule{padding-top:16px;border-top:1px solid #ffffff12}
+#limits .ico{background:#282344;border-radius:10px;padding:7px;width:34px;height:34px}
+input:focus,textarea:focus{box-shadow:0 0 0 4px #b497ff22}
+dialog::backdrop{background:#06051ac9;backdrop-filter:blur(9px)}
+.guide summary{font-weight:650}
+.guide details[open] summary{color:var(--mint)}
+footer a:hover,.step-title a:hover,.nav a:hover{color:#e1d7ff}
+@media(max-width:850px){.support{grid-template-columns:1fr}.support>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}.telegram{margin:0}.nav{gap:12px}}
+@media(max-width:790px){.nav a[href="#limits"]{display:none}}
+@media(max-width:680px){.hero:before{display:none}.hero .eyebrow{padding:5px 10px;font-size:10px}.support{gap:14px}.days{gap:4px}.days>*{border-radius:8px;font-size:13px}.week p,.hours span{font-size:13px}.step-title{gap:8px}.hours strong{font-size:20px}.bar .nav a[href="#manager-hours"]{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .book-float{animation:floatBook 5.5s ease-in-out infinite}
+ .cover use{animation:twinkle 3s ease-in-out infinite alternate}
+ .cover use:nth-of-type(even){animation-delay:-2s}
+ .cover ellipse[stroke-dasharray]{animation:orbitPath 22s linear infinite}
+ .eyebrow i{animation:pulseDot 2.6s ease-out infinite}
+ .intro,.start,dialog[open],.guide details[open] p{animation:arrive .36s ease-out}
+ button,.btn,#steps li,.iconbox{transition:transform .22s,border-color .22s,box-shadow .22s,background-color .22s}
+ @media(hover:hover){
+ #steps li:hover{transform:translateY(-5px);border-color:rgba(var(--accent),.6)}
+ #steps li:hover .iconbox{transform:rotate(-7deg)}
+ .btn:hover,button:enabled:hover{transform:translateY(-2px);box-shadow:0 6px 22px #9278ff25}
+ }
+ button:enabled:active,.btn:active{transform:scale(.97)}
+}
+@keyframes arrive{from{opacity:.3;transform:translateY(8px)}}
+@keyframes pulseDot{50%{box-shadow:0 0 0 7px #74e9c108,0 0 12px #74e9c1aa}}
+@keyframes floatBook{50%{transform:translateY(-10px)}}
+@keyframes twinkle{from{opacity:.32}to{opacity:1}}
+@keyframes orbitPath{to{stroke-dashoffset:-240}}
+@media(forced-colors:active){.hero h1 .lilac,.guide h1{color:CanvasText}}
+.step-title .ico,.telegram span .ico{vertical-align:middle;width:16px;height:16px}
+.quick-support{display:none}
+@media(max-width:720px){.quick-support{display:inline}.step-title h2{width:100%}.step-title a{font-size:13px}}
+@media(min-width:721px) and (max-width:790px){.bar .nav{gap:9px;font-size:13px}}
