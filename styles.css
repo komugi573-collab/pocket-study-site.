@@ -352,8 +352,13 @@ dialog{background-color:#14141ff7}
 }
 .orbit-scene canvas{pointer-events:none}
 .hero .orbit-hit{
- pointer-events:auto;cursor:crosshair;touch-action:pan-y pinch-zoom;
+ pointer-events:auto;cursor:grab;touch-action:pan-y pinch-zoom;
  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
+}
+.hero .orbit-hit:active{cursor:grabbing}
+.orbit-hit .planet-grip{
+ position:absolute;left:34%;top:8%;width:32%;height:47%;clip-path:circle(50%);
+ touch-action:pinch-zoom
 }
 .hero .orbit-hit:focus-visible{outline:2px solid #bfb4ff;outline-offset:1px}
 .orbit-hit span{
