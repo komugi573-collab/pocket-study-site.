@@ -173,9 +173,9 @@ footer a:hover,.step-title a:hover,.nav a:hover{color:#e1d7ff}
 @media(prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
  .book-float{animation:floatBook 5.5s ease-in-out infinite}
- .cover use{animation:twinkle 3s ease-in-out infinite alternate}
- .cover use:nth-of-type(even){animation-delay:-2s}
- .cover ellipse[stroke-dasharray]{animation:orbitPath 22s linear infinite}
+ .glints use{animation:twinkle 3s ease-in-out infinite alternate}
+ .glints use:nth-of-type(even){animation-delay:-2s}
+ 
  .eyebrow i{animation:pulseDot 2.6s ease-out infinite}
  .intro,.start,dialog[open],.guide details[open] p{animation:arrive .36s ease-out}
  button,.btn,#steps li,.iconbox{transition:transform .22s,border-color .22s,box-shadow .22s,background-color .22s}
@@ -190,9 +190,84 @@ footer a:hover,.step-title a:hover,.nav a:hover{color:#e1d7ff}
 @keyframes pulseDot{50%{box-shadow:0 0 0 7px #74e9c108,0 0 12px #74e9c1aa}}
 @keyframes floatBook{50%{transform:translateY(-10px)}}
 @keyframes twinkle{from{opacity:.32}to{opacity:1}}
-@keyframes orbitPath{to{stroke-dashoffset:-240}}
+
 @media(forced-colors:active){.hero h1 .lilac,.guide h1{color:CanvasText}}
 .step-title .ico,.telegram span .ico{vertical-align:middle;width:16px;height:16px}
 .quick-support{display:none}
 @media(max-width:720px){.quick-support{display:inline}.step-title h2{width:100%}.step-title a{font-size:13px}}
 @media(min-width:721px) and (max-width:790px){.bar .nav{gap:9px;font-size:13px}}
+
+/* Sky */
+body{background:#f5f5ff;color:#201c41}
+header,footer{background:#17123a;color:white}
+footer{color:#dad6fb}
+.nav{color:#ddd7ff}
+.hero{isolation:isolate;color:white;background:radial-gradient(ellipse at 77% 65%,#9955ff 0,transparent 48%),linear-gradient(122deg,#211657 3%,#37259c 53%,#653dee);margin-top:24px;padding:46px 44px;border-radius:34px;box-shadow:0 16px 34px -18px #4f2eb981;grid-template-columns:1.09fr 1fr;overflow:hidden}
+.hero:before{z-index:-1;mask-image:linear-gradient(90deg,transparent,#000);background-image:radial-gradient(#fff6 .9px,transparent 1px);background-size:32px 32px}
+.hero .eyebrow{background:#1e155788;color:#acffeb;border-color:#a8f5e156}
+.hero h1{font-size:clamp(46px,6.28vw,80px);letter-spacing:-.065em;white-space:nowrap}
+.hero h1 .lilac{color:#eee5ff;background:none}
+.hero .intro p,.hero .availability,#timer,#retryCap{color:#f1efff}
+#places span:not(.open){background:#ffffff45}
+#places:empty{display:none}
+.hero .primary,.hero .primary:hover{color:#28145d;background:#afffea;border-color:#bfffee;box-shadow:0 6px 26px #50ffd633}
+.hero a[download]{background:#ffffff16;border-color:#ffffff65}
+.hero a[download]:hover{background:#ffffff31}
+.hero .cover{filter:drop-shadow(0 12px 13px #1a076a60)}
+#steps{border:none;padding:48px 0 32px}
+.step-title a,.step-title a:hover,#steps li a{color:#5332bf}
+#steps li{background:white;border-color:#e0ddf3;box-shadow:0 6px 22px #39275d0a}
+#steps li p,.guide>p{color:#57536e}
+#steps li .between>span+span{color:#80779d}
+#steps li .iconbox{background:#ece5ff;color:#6032d8}
+#steps li:nth-child(2) .iconbox{background:#ccf9eb;color:#08725b}
+#steps li:nth-child(3) .iconbox{background:#fff1cc;color:#97570c}
+.panel,dialog{color:white}
+.support{background:linear-gradient(118deg,#4521ad,#6542de 60%,#5443c8);border:0;box-shadow:0 10px 24px #3427831c}
+.support .telegram,.support .telegram:hover{background:white;color:#3d2398}
+.telegram span{color:#6143bf}
+.week p,.hours span{color:#f0ebff}
+.days>*{background:#321c94;color:#eeeaff;border-color:#ffffff36}
+.days b{color:#084c45;background:#a2ffe3}
+#cabinet,#limits,.guide .panel{box-shadow:0 6px 20px #39275d0b;background:white;color:#211944;--line:#e3dff6;--muted:#585471;--purple:#5c38ce;--mint:#04715a;--red:#ad2442;--field:#f7f6ff;--text:#211944;border-color:var(--line)}
+#limits .rule+.rule{border-color:#ebe8f9}
+#limits .ico{background:#ede8ff}
+#cabinet input,#cabinet textarea{border-color:#d0cce8}
+#cabinet input::placeholder,#cabinet textarea::placeholder{color:#736d8d}
+#cabinet button,.guide .btn{background:#efebff;color:#46329b;border:1px solid #ded4fc}
+#cabinet button.primary,#cabinet button:hover,.guide .btn:hover{background:#5934d2;color:white}
+#cabinet .code button{border:0;background:transparent;color:#5234ac;transform:translateY(-50%)}
+.guide h1{background:none;color:#30245b;overflow-wrap:anywhere}
+main.guide .panel summary,main.guide .panel a:not(.btn),#cabinet a{color:#5432bd}
+main.guide .panel details{border-color:#e5e1f6}
+main.guide .activation-shot figcaption{color:#554972}
+:focus-visible{outline:3px solid #9382fd;outline-offset:3px}
+@media(min-width:851px) and (max-width:1120px){.hero{padding:34px 28px}.hero .actions>*{padding:11px 12px;font-size:14px}.hero .actions{gap:8px}}
+@media(max-width:850px){.hero{padding:30px 24px}.hero h1{font-size:6.5vw}.hero .start{margin-top:14px}}
+@media(max-width:680px){
+ .hero{display:flex;flex-direction:column;margin:0 calc((100vw - 100%)/-2);border-radius:0 0 32px 32px;padding:23px 18px 26px;background:radial-gradient(ellipse 95% 49% at 55% 49%,#915aff,transparent),linear-gradient(#17123a,#352293 68%,#3920a2);text-align:center}
+ .hero .intro{width:100%}.hero h1{font-size:clamp(40px,12vw,66px);margin:11px 0 8px}
+ .hero .intro p{margin:0 auto;font-size:15px;max-width:390px;line-height:1.46;text-wrap:balance}
+ .hero .cover{width:min(93%,365px);position:static;margin:3px auto 9px}
+ .hero .start{margin:0;width:100%;max-width:460px;align-self:center}
+ .hero .actions{grid-template-columns:1fr 1fr;gap:8px}
+ .hero .actions>*{font-size:clamp(13px,3.52vw,15px);padding:10px 3px;gap:5px}
+ .hero .availability{justify-content:center;gap:8px;font-size:13px;margin-top:15px}
+ .hero .actions .ico{width:16px;height:16px}
+ #steps{padding:30px 0 20px}
+ #steps li h3{margin:0 0 4px}
+ .support{padding:20px}
+}
+@media(max-width:359px){.hero .actions .ico{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .planet{animation:levitate 5s ease-in-out infinite}
+ .sky{animation:twinkle 3s alternate infinite ease-in-out}
+ .book-float{animation:levitate 5s -2.5s ease-in-out infinite}
+}
+@keyframes levitate{50%{transform:translateY(-7px)}}
+
+.guide h1 .lilac{color:#6636cb}
+#cabinet .code button:hover{background:#e6e1ff;color:#46329b}
+#cabinet,.guide,.landing #steps{color-scheme:light}
+#cabinet input[type=checkbox]{accent-color:#5934d2}
+@media(min-width:681px){.hero{grid-template-columns:minmax(0,1.09fr) minmax(0,1fr)}}
