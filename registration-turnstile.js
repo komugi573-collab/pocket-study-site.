@@ -79,6 +79,34 @@ function storedUntil(){
 let until=storedUntil(),full=false,applying=false,checkingPlaces=false,os='unknown';
 let session='',state='',version=0,checking=false,feedSeq=0,posting=false;
 const modal=$('modal');
+const widget=$('humanCheck');
+if(innerWidth<380)widget.dataset.size='compact';
+let verifiedNow=false,checkWait;
+function checkState(message,ok=false,retry=false){
+  verifiedNow=ok;
+  clearTimeout(checkWait);
+  $('verifyHint').textContent=message;
+  $('retryVerify').hidden=!retry;
+  tick();
+}
+function waitForCheck(){
+  checkState('Проверка Cloudflare…');
+  checkWait=setTimeout(()=>checkState('Проверка затянулась. Проверь соединение.',false,true),18000);
+}
+window.verified=()=>checkState('Проверка пройдена',true);
+window.checkError=()=>{checkState('Не удалось завершить проверку.',false,true);return true};
+window.checkExpired=()=>checkState('Подтверждение устарело.',false,true);
+$('retryVerify').onclick=()=>{
+  waitForCheck();
+  try{
+    if(window.turnstile){window.turnstile.reset(widget);return}
+    const loader=$('turnstileLoader');
+    const replacement=loader.cloneNode(false);
+    replacement.onerror=window.checkError;
+    loader.replaceWith(replacement);
+  }catch{window.checkError()}
+};
+modal.addEventListener('close',()=>clearTimeout(checkWait));
 const statuses={pending:'Заявка на рассмотрении. Код Pocket AI появится здесь после одобрения.',approved:'Заявка одобрена. Доступ к Pocket AI открыт.',rejected:'Заявка отклонена. Доступ к Pocket AI закрыт.'};
 function normalize(raw){
   let s=raw.trim();
@@ -96,7 +124,7 @@ function tick(){
   const s=Math.max(0,Math.ceil((until-Date.now())/1000));
   const hint=s?'Повторная заявка через '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
   for(const id of ['timer','cooldown'])if($(id).textContent!==hint)$(id).textContent=hint;
-  $('submitApply').disabled=Boolean(s||applying||full);
+  $('submitApply').disabled=Boolean(s||applying||full||!verifiedNow);
   $('join').disabled=full||applying;
 }
 function timer(n){
@@ -131,6 +159,7 @@ $('join').onclick=()=>{
   $('apply').hidden=false;$('success').hidden=true;$('receipt').value='';
   $('modalTitle').textContent='Заявка на участие';$('toCab').textContent='Уже есть код? Открыть кабинет';
   note('result');tick();modal.showModal();
+  if(!verifiedNow&&$('retryVerify').hidden)waitForCheck();
 };
 $('close').onclick=()=>modal.close();
 modal.addEventListener('cancel',e=>{if(applying)e.preventDefault()});
@@ -143,7 +172,7 @@ $('apply').onsubmit=async e=>{
   const nickname=$('nick').value.trim();
   if(!/^[\p{L}\p{N}_ -]{2,24}$/u.test(nickname)){note('result','Используй от 2 до 24 букв, цифр, пробелов, дефисов или знаков подчёркивания.','bad');return}
   const turnstileToken=$('apply').querySelector('[name="cf-turnstile-response"]')?.value;
-  if(!turnstileToken){note('result','Пройди проверку Cloudflare и повтори попытку.','bad');return;}
+  if(!verifiedNow||!turnstileToken){window.checkExpired();return;}
   applying=true;tick();note('result','Отправляем заявку…');
   for(const b of modal.querySelectorAll('button,input'))b.disabled=true;
   try{
@@ -163,7 +192,8 @@ $('apply').onsubmit=async e=>{
     note('result',err.message,'bad');
   }finally{
     applying=false;
-    try{window.turnstile?.reset()}catch{}
+    waitForCheck();
+    try{window.turnstile?.reset(widget)}catch{window.checkError()}
     for(const b of modal.querySelectorAll('button,input'))b.disabled=false;
     tick();if(!$('success').hidden)$('copyReceipt').focus();
   }
@@ -272,3 +302,34 @@ function restore(){
   if(saved){$('rememberCode').checked=true;$('cabCode').value=saved;check(saved)}
 }
 restore();
+
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const moon=$('moon-motion');
+function animateMoon(){
+  moon.parentNode.style.visibility=motion.matches?'hidden':'visible';
+  if(!motion.matches)moon.beginElement?.();
+  else if(moon.getCurrentTime?.()>0)moon.endElement?.();
+}
+animateMoon();
+motion.addEventListener?.('change',animateMoon);
+for(const panel of document.querySelectorAll('.hero,#steps li,.support,#cabinet,#limits,dialog')){
+  let raf=0;
+  panel.addEventListener('pointermove',e=>{
+    if(motion.matches||raf)return;
+    raf=requestAnimationFrame(()=>{
+      raf=0;
+      const rect=panel.getBoundingClientRect();
+      panel.style.setProperty('--mx',(e.clientX-rect.left)+'px');
+      panel.style.setProperty('--my',(e.clientY-rect.top)+'px');
+    });
+  },{passive:true});
+}
+function markDay(){
+ const d=(new Date(Date.now()+5*3600000).getUTCDay()+6)%7;
+ document.querySelectorAll('.days>*').forEach((el,i)=>{
+  if(i===d)el.setAttribute('aria-current','date');else el.removeAttribute('aria-current');
+ });
+}
+markDay();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)markDay()});
+setInterval(markDay,60000);
