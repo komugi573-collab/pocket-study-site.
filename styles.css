@@ -342,3 +342,32 @@ dialog{background-color:#14141ff7}
 @keyframes rays{from{opacity:.32}to{opacity:.9}}
 @keyframes signal{50%{box-shadow:0 0 12px #ff605c,0 0 0 7px #ff534408}}
 @media(prefers-reduced-transparency:reduce){.panel,#steps li,#cabinet,.hero,dialog{background-color:#15151f}}
+
+/* Interactive planet. Keep filters off the canvas and preserve the original grid. */
+.hero .orbit-scene{position:relative;inset:auto;filter:none;min-width:0;align-self:center;isolation:isolate}
+.orbit-art{display:block;width:100%;filter:drop-shadow(0 12px 13px #1a076a60)}
+.orbit-scene canvas,.hero .orbit-hit,.hero .orbit-hit:hover:not(:disabled),.hero .orbit-hit:active{
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+ background:none;border:0;box-shadow:none;transform:none;transition:none
+}
+.orbit-scene canvas{pointer-events:none}
+.hero .orbit-hit{
+ pointer-events:auto;cursor:crosshair;touch-action:pan-y pinch-zoom;
+ -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none
+}
+.hero .orbit-hit:focus-visible{outline:2px solid #bfb4ff;outline-offset:1px}
+.orbit-hit span{
+ position:absolute;display:flex;align-items:center;gap:6px;
+ color:#d5cfff;font-size:12px;line-height:18px;font-weight:500;
+ transition:opacity .4s;pointer-events:none
+}
+.orbit-hit .ico{width:16px;height:16px;color:#99f4e3}
+.orbit-scene.explored .orbit-hit:not(:focus-visible) span{opacity:0}
+.hero .orbit-scene:has(.orbit-hit:not([hidden])){margin-bottom:20px}
+.orbit-hit span{bottom:-17px;right:50%;transform:translateX(50%);white-space:nowrap}
+@media (max-width:680px){
+ .hero .orbit-scene:has(.orbit-hit:not([hidden])){margin-bottom:30px}
+}
+@media (prefers-reduced-motion:reduce){
+ .orbit-scene canvas,.hero .orbit-hit{display:none}
+}
