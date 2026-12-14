@@ -383,3 +383,6 @@ dialog{background-color:#14141ff7}
 #supportStatus{display:inline-block;font-size:13px;font-weight:650;margin-top:8px;color:var(--muted)}
 #supportStatus[data-state=open]{color:#87ffdc}#supportStatus[data-state=off]{color:#ff9aab}
 #developer-hours .telegram{white-space:normal;text-align:center}
+#developer-hours>div:first-child>h2,#developer-hours>div:first-child>p{flex-basis:100%}
+#developer-hours .cabinet-link{margin:12px 0 0;font-size:14px}
+#developer-hours .cabinet-link a{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
