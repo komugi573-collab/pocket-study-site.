@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; connect-src https://pocket-study-api-production.up.railway.app https://challenges.cloudflare.com; img-src data:">
 <meta name="description" content="Подай заявку на тестирование Pocket Study для Android, проверь статус и получи доступ к Pocket AI.">
 <link rel="canonical" href="https://pocketstudy-zbt.pages.dev/"><title>Pocket Study - закрытый бета-тест для Android</title>
-<link rel="stylesheet" href="./styles.css?v=orbit-8">
+<link rel="stylesheet" href="./styles.css?v=orbit-9">
 </head><body>
 <aside class="wrap" hidden id="old-site">Здесь доступен прежний кабинет. Сохрани код заявки перед переходом на <a href="https://pocketstudy-zbt.pages.dev/">новый сайт ZBT ↗</a>.</aside>
 <script src="./zbt.js"></script>
@@ -115,7 +115,14 @@
  <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9ZM19 2v6m-3-3h6m-3 12v4m-2-2h4"/></svg><div><b>До 15 запросов в сутки</b><p>На каждого тестировщика с персональным кодом POCKET AI. Общий лимит сервера - 100 запросов в сутки. Лимиты обновляются в 00:00 по Москве. Проверяй ответы ИИ.</p></div></div>
  <div class="rule"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a8 8 0 0 1-2-6c0-5 4-8 9-8s9 3 9 8-4 8-9 8a10 10 0 0 1-4-.7L3 21ZM8 9h8m-8 4h5"/></svg><div><b>3 обращения за 24 часа</b><p>После одобрения заявки в кабинете можно сообщать об ошибках, предлагать улучшения и читать ответы разработчика.</p></div></div>
 </section>
-</div></main>
+</div>
+<section id="developer-hours" class="panel support" aria-labelledby="support-title">
+ <div><h2 id="support-title">Связь с разработчиком</h2><p>Поддержка, предложения и сообщения об ошибках.</p><a class="btn telegram" href="#cabinet">Написать через кабинет</a></div>
+ <div class="week"><div class="hours"><strong>16:00 - 23:50</strong><span>UTC+5</span></div>
+ <div class="days" aria-label="График поддержки"><span title="Выходной">Пн</span><b title="Рабочий день">Вт</b><b title="Рабочий день">Ср</b><span title="Выходной">Чт</span><b title="Рабочий день">Пт</b><b title="Рабочий день">Сб</b><span title="Выходной">Вс</span></div>
+ <p>Рабочие дни - вт, ср, пт, сб.<br>Выходные - пн, чт, вс.</p><div id="supportStatus" role="status">Часы поддержки по графику</div></div>
+</section>
+</main>
 <footer><div class="wrap"><span>© 2026 Pocket Study</span><a href="./pocketstudy_2.5.apk" download>Android · APK 2.5 · 9,2 МБ ↓</a> <a href="./privacy.html">Политика конфиденциальности</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle">
  <div class="between"><h2 id="modalTitle">Заявка на участие</h2><button class="close plain" aria-label="Закрыть" id="close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -140,5 +147,6 @@
 
 <script src="./registration-turnstile.js?v=prism-6"></script>
 <script src="./orbit.js?v=8" defer></script>
+<script src="./developer-hours.js?v=1" defer></script>
 <script id="turnstileLoader" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body></html>
