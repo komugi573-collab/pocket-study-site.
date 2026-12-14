@@ -376,3 +376,10 @@ dialog{background-color:#14141ff7}
 @media (prefers-reduced-motion:reduce){
  .orbit-scene canvas,.hero .orbit-hit{display:none}
 }
+
+#developer-hours{margin:20px 0 0;--tint:126,191,255}
+#developer-hours .days b[aria-current]{outline:1px solid #87ffdc;box-shadow:0 0 19px #63fbca85;color:#d4fff4}
+#developer-hours .days span[aria-current]{outline:1px solid #ff9aab;box-shadow:0 0 19px #ff667b70;color:#ffd2da;background:#492331}
+#supportStatus{display:inline-block;font-size:13px;font-weight:650;margin-top:8px;color:var(--muted)}
+#supportStatus[data-state=open]{color:#87ffdc}#supportStatus[data-state=off]{color:#ff9aab}
+#developer-hours .telegram{white-space:normal;text-align:center}
