@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const apiRoot='https://pocket-study-api-production.up.railway.app/beta/';
+const apiRoot='https://jlydiwatuzpjninxeuyt.supabase.co/functions/v1/pocket-ai-edge-staging/beta/';
 const read=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
 function save(k,v){
   try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);return true}
