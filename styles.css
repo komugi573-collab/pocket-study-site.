@@ -386,3 +386,19 @@ dialog{background-color:#14141ff7}
 #developer-hours>div:first-child>h2,#developer-hours>div:first-child>p{flex-basis:100%}
 #developer-hours .cabinet-link{margin:12px 0 0;font-size:14px}
 #developer-hours .cabinet-link a{color:var(--purple);text-decoration:underline;text-underline-offset:4px}
+
+/* Official Telegram community */
+#official-channel{--tint:116,174,255;display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:22px;margin:0 0 20px;overflow:hidden;background:radial-gradient(ellipse at 0 0,#3275c52b,transparent 65%),linear-gradient(135deg,#ffffff0b,#ffffff02),#101321d9}
+#official-channel .channel-emblem{display:grid;place-items:center;width:76px;height:76px;border-radius:24px;color:#d9efff;background:linear-gradient(145deg,#53b9f4,#3979c9);border:1px solid #b5e3ff80;box-shadow:inset 0 1px 2px #ffffff80,0 8px 26px #318bdf40}
+#official-channel .channel-emblem svg{width:39px;height:39px}
+#official-channel .channel-kicker{font-size:11px;font-weight:750;letter-spacing:.13em;color:#a8d7ff;margin-bottom:8px}
+#official-channel .channel-kicker span{color:#baa8ff}
+#official-channel h2{font-size:clamp(23px,2.7vw,32px);overflow-wrap:anywhere}
+#official-channel p{margin:9px 0 13px;font-size:15px}
+#official-channel .channel-meta{display:flex;flex-wrap:wrap;gap:7px 12px;font-size:12px;color:#c0d8f4}
+#official-channel .channel-meta span+span{color:var(--muted)}
+#official-channel .channel-cta{white-space:nowrap;color:#e5f4ff;border-color:#86c9ff55;background:linear-gradient(145deg,#3675ae55,#254b8255);box-shadow:inset 0 1px 1px #ffffff28,0 0 20px #419cff20}
+#official-channel .channel-cta:hover{background:#35669a;border-color:#a6d9ff}
+@media(max-width:850px){#official-channel{grid-template-columns:60px minmax(0,1fr);gap:16px}#official-channel .channel-emblem{width:60px;height:60px;border-radius:19px}#official-channel .channel-emblem svg{width:32px;height:32px}#official-channel .channel-cta{grid-column:2;justify-self:start}}
+@media(max-width:480px){#official-channel{grid-template-columns:48px minmax(0,1fr);gap:12px;padding:18px}#official-channel .channel-emblem{width:48px;height:48px;border-radius:15px;align-self:start}#official-channel .channel-emblem svg{width:27px;height:27px}#official-channel .channel-cta{grid-column:1/-1;width:100%;white-space:normal}#official-channel .channel-kicker{font-size:10px;letter-spacing:.08em}#official-channel p{font-size:14px}}
+@media(prefers-reduced-transparency:reduce){#official-channel{background:#151b29}}
