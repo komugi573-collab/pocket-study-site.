@@ -1,0 +1,96 @@
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5fb;--panel:#fff;--field:#fff;--line:#d9d6e8;--text:#1b1830;--muted:#56536b;--purple:#5a3fd0;--ink:#fff;--mint:#08704d;--red:#a81e3c}
+:where(:root[data-theme=light]) header{background:#f3f3f5ed}
+:where(:root[data-theme=light]) a:hover{color:#1a1a1a}
+:where(:root[data-theme=light]) button,:where(:root[data-theme=light]) .btn{border:1px solid #d5d5da;background:#e8e8ec}
+:where(:root[data-theme=light]) button:hover:not(:disabled),:where(:root[data-theme=light]) .btn:hover{background:#e1e1e6;border-color:#66667c}
+:where(:root[data-theme=light]) button.primary:hover:not(:disabled),:where(:root[data-theme=light]) .btn.primary:hover{background:#200099}
+:where(:root[data-theme=light]) .iconbox{background:#dbd9e5}
+:where(:root[data-theme=light]) input,:where(:root[data-theme=light]) textarea{border:1px solid #4c4c61}
+:where(:root[data-theme=light]) input::placeholder,:where(:root[data-theme=light]) textarea::placeholder{color:#434356}
+:where(:root[data-theme=light]) dialog{box-shadow:0 28px 90px #fbfbfb99;border-color:#434356}
+:where(:root[data-theme=light]) dialog::backdrop{background:#f9f9fbd4}
+:where(:root[data-theme=light]) .eyebrow i{box-shadow:0 0 0 4px #15845e19}
+:where(:root[data-theme=light]) .intro .feedback-notice{color:#9393a6}
+:where(:root[data-theme=light]) #places span{background:#d3d3d9}
+:where(:root[data-theme=light]) li:nth-child(2) .iconbox{background:#e3efec}
+:where(:root[data-theme=light]) li:nth-child(3) .iconbox{background:#e9e6e2;color:#995e00}
+:where(:root[data-theme=light]) li .between>span+span{color:#444356}
+:where(:root[data-theme=light]) #cabinet{border-color:#49405f;background:linear-gradient(125deg,#e7e6ec,#ededf0 75%)}
+:where(:root[data-theme=light]) #androidChoices button{color:#1a1a1a;background:#e3e3e8;border:1px solid #595971}
+:where(:root[data-theme=light]) #androidChoices button[aria-pressed=true]{color:#e6e4f0;background:#220099;border-color:#220099}
+:where(:root[data-theme=light]) body{background:radial-gradient(ellipse 54% 540px at 74% 260px,#49258d44,transparent),radial-gradient(ellipse 600px 500px at 0 930px,#d5ebea24,transparent),var(--bg)}
+:where(:root[data-theme=light]) header,:where(:root[data-theme=light]) footer{background:#f0f0f5c9;border-color:#1a1a1a16}
+:where(:root[data-theme=light]) .nav .btn,:where(:root[data-theme=light]) .telegram{background:#e0dde9;border-color:#26009960;color:#260099}
+:where(:root[data-theme=light]) .hero:before{background-image:radial-gradient(#25009966 1px,transparent 1.2px)}
+:where(:root[data-theme=light]) .hero .eyebrow{background:#0099680c;border:1px solid #09906a2b}
+:where(:root[data-theme=light]) button.primary,:where(:root[data-theme=light]) .btn.primary{background:linear-gradient(110deg,#2c0099,#260099);box-shadow:0 6px 26px #2c009935,inset 0 1px #1a1a1a60}
+:where(:root[data-theme=light]) #places .open{box-shadow:0 0 9px #11886536}
+:where(:root[data-theme=light]) .panel,:where(:root[data-theme=light]) dialog,:where(:root[data-theme=light]) #steps li{background:linear-gradient(145deg,#e5e5ed,#ededf2);box-shadow:inset 0 1px #1a1a1a08,0 12px 30px #f8f8fc30}
+:where(:root[data-theme=light]) #steps li{background:radial-gradient(ellipse at 0 0,rgba(var(--accent),.14),transparent 80%),#ececf2}
+:where(:root[data-theme=light]) .support{background:radial-gradient(ellipse 56% 160% at 0 0,#492f82aa,transparent),linear-gradient(110deg,#e6e5ee,#ebebf2);border-color:#584788}
+:where(:root[data-theme=light]) .telegram{background:#dddce8}
+:where(:root[data-theme=light]) .telegram span{color:#2c1b7e}
+:where(:root[data-theme=light]) .days>*{background:#eeeef4}
+:where(:root[data-theme=light]) .days b{background:#e2eced;color:#00996c;border-color:#0f8a6947}
+:where(:root[data-theme=light]) #cabinet{background:radial-gradient(ellipse at 0 0,#7153ce26,transparent 70%),var(--panel)}
+:where(:root[data-theme=light]) #limits .rule+.rule{border-top:1px solid #1a1a1a12}
+:where(:root[data-theme=light]) #limits .ico{background:#dfdde8}
+:where(:root[data-theme=light]) input:focus,:where(:root[data-theme=light]) textarea:focus{box-shadow:0 0 0 4px #2b009922}
+:where(:root[data-theme=light]) dialog::backdrop{background:#f3f3fac9}
+:where(:root[data-theme=light]) footer a:hover,:where(:root[data-theme=light]) .step-title a:hover,:where(:root[data-theme=light]) .nav a:hover{color:#0d0033}
+@media(prefers-reduced-motion:no-preference){@media(hover:hover){:where(:root[data-theme=light]) .btn:hover,:where(:root[data-theme=light]) button:enabled:hover{box-shadow:0 6px 22px #1d009925}
+}
+}
+:where(:root[data-theme=light]) body{background:radial-gradient(ellipse 500px 420px at 83% 285px,#6752b343,transparent),radial-gradient(ellipse 460px 560px at -4% 850px,#553d843d,transparent),radial-gradient(ellipse 490px 530px at 90% 1150px,#ced9e240,transparent),var(--bg)}
+:where(:root[data-theme=light]) header,:where(:root[data-theme=light]) footer{background:#f8f8fac9;border-color:#1a1a1a12}
+:where(:root[data-theme=light]) .nav .btn,:where(:root[data-theme=light]) .telegram,:where(:root[data-theme=light]) .hero a[download],:where(:root[data-theme=light]) .guide .btn{color:#0d0033;border:1px solid #1a1a1a38;background:linear-gradient(165deg,#1a1a1a20,#1a1a1a09);box-shadow:inset 0 1px 1px #1a1a1a25,0 3px 18px #fbfbfb22}
+:where(:root[data-theme=light]) .hero,:where(:root[data-theme=light]) .panel,:where(:root[data-theme=light]) dialog,:where(:root[data-theme=light]) #steps li,:where(:root[data-theme=light]) #cabinet,:where(:root[data-theme=light]) .support,:where(:root[data-theme=light]) #feedbackList>*{border-top-color:#1a1a1a42;background:radial-gradient(ellipse 100% 105% at 0 0,rgba(var(--tint),.13),transparent 76%),linear-gradient(145deg,#1a1a1a09,#1a1a1a02),#f2f2f4b8;box-shadow:inset 0 1px 1px #1a1a1a15,inset 0 -1px 1px #1a1a1a0b,0 0 26px -5px rgba(var(--tint),.23),0 12px 30px #fbfbfb33}
+:where(:root[data-theme=light]) .hero{background:radial-gradient(ellipse 54% 92% at 77% 60%,#1d00993d,transparent),linear-gradient(128deg,#e7e7ebed,#f4f4f6c9 53%,#eae9f099)}
+:where(:root[data-theme=light]) .hero:before{background-image:radial-gradient(#0c003356 1px,transparent 1.2px)}
+:where(:root[data-theme=light]) .hero .eyebrow{background:#fbfbfb44;border-color:#1a1a1a22;color:#131122}
+:where(:root[data-theme=light]) .hero .eyebrow i{background:#990500;box-shadow:0 0 12px #990200aa}
+:where(:root[data-theme=light]) .hero .primary,:where(:root[data-theme=light]) .btn.primary,:where(:root[data-theme=light]) button.primary{background:linear-gradient(160deg,#0d0033,#210099);box-shadow:0 0 22px #2a009936,inset 0 1px 2px #1a1a1a}
+:where(:root[data-theme=light]) .hero .primary:hover,:where(:root[data-theme=light]) .hero a[download]:hover{box-shadow:0 0 25px #2200995c}
+:where(:root[data-theme=light]) #steps li .iconbox,:where(:root[data-theme=light]) #limits .ico{box-shadow:inset 0 1px 1px #1a1a1a1f,0 0 18px rgba(var(--accent,190,169,255),.13)}
+:where(:root[data-theme=light]) .support .telegram{color:#005e99}
+:where(:root[data-theme=light]) .days>*{background:#fbfbfb33}
+:where(:root[data-theme=light]) .days b{color:#009975;border-color:#00997a4a;background:linear-gradient(155deg,#00997837,#00997812);box-shadow:0 0 13px #04956613,inset 0 1px #1a1a1a20}
+:where(:root[data-theme=light]) #limits .rule+.rule{border-color:#1a1a1a14}
+:where(:root[data-theme=light]) dialog{background-color:#f1f1f4f7}
+@media(max-width:680px){:where(:root[data-theme=light]) .hero{background:radial-gradient(ellipse 90% 46% at 50% 52%,#1e009946,transparent),linear-gradient(155deg,#e7e7eb,#f2f2f6bc)}
+}
+@media(prefers-reduced-transparency:reduce){:where(:root[data-theme=light]) .panel,:where(:root[data-theme=light]) #steps li,:where(:root[data-theme=light]) #cabinet,:where(:root[data-theme=light]) .hero,:where(:root[data-theme=light]) dialog{background-color:#efeff2}
+}
+:where(:root[data-theme=light]) body{background:radial-gradient(ellipse 52% 480px at 82% 240px,#5e41b955,transparent),radial-gradient(ellipse 60% 460px at 0 620px,#6032c33a,transparent),radial-gradient(ellipse 62% 440px at 95% 980px,#1c819436,transparent),radial-gradient(ellipse 59% 380px at 5% 1320px,#41289944,transparent),#f8f8fa}
+:where(:root[data-theme=light]) .hero,:where(:root[data-theme=light]) .panel,:where(:root[data-theme=light]) #steps li,:where(:root[data-theme=light]) #cabinet,:where(:root[data-theme=light]) .support,:where(:root[data-theme=light]) dialog,:where(:root[data-theme=light]) #feedbackList>*{background:radial-gradient(ellipse at top left,rgba(var(--tint),.135),transparent 64%),linear-gradient(130deg,#1a1a1a0c,transparent 45%,#1a1a1a07),#f3f3f7ad;box-shadow:inset 0 1px 2px #1a1a1a27,inset 0 -1px 2px #1a1a1a11,0 0 14px -5px rgba(var(--tint),.24),0 0 34px -11px rgba(var(--tint),.36),0 12px 20px #fbfbfb22}
+:where(:root[data-theme=light]) .hero{background:radial-gradient(ellipse 56% 81% at 74% 54%,#5630b76b,transparent),linear-gradient(148deg,#e4e3eabd,#f2f2f6bf 52%,#e1deecaa)}
+:where(:root[data-theme=light]) .hero:after,:where(:root[data-theme=light]) .panel:after,:where(:root[data-theme=light]) #steps li:after,:where(:root[data-theme=light]) dialog:after{background:radial-gradient(160px circle at var(--mx,19%) var(--my,0%),#1a1a1ab5,transparent),linear-gradient(130deg,#1a1a1a80,transparent 27%,transparent 68%,rgba(var(--tint),.54),transparent)}
+:where(:root[data-theme=light]) #steps li .iconbox,:where(:root[data-theme=light]) .nav .btn,:where(:root[data-theme=light]) .support .telegram,:where(:root[data-theme=light]) .hero a[download],:where(:root[data-theme=light]) #limits .ico{background:linear-gradient(150deg,#1a1a1a21,#1a1a1a04 54%,#1a1a1a10),rgba(var(--accent,170,158,255),.07);box-shadow:inset 0 1px 1px #1a1a1a47,inset 0 -1px 1px #1a1a1a0f,0 0 16px rgba(var(--accent,173,146,255),.16)}
+:where(:root[data-theme=light]) .hero .primary,:where(:root[data-theme=light]) button.primary,:where(:root[data-theme=light]) .btn.primary{background:linear-gradient(155deg,#1a1a1a 0%,#0c0033 34%,#230099 78%,#0d0033);box-shadow:inset 0 2px 3px #1a1a1a,0 0 10px #2b009948,0 0 29px #24009946}
+:where(:root[data-theme=light]) .eyebrow i{border:1px solid #990700}
+:where(:root[data-theme=light]) .hero .eyebrow i{box-shadow:0 0 6px #990400,0 0 0 4px #990c0022}
+:where(:root[data-theme=light]) #places .open{box-shadow:0 0 8px #00998191}
+:where(:root[data-theme=light]) #places span:not(.open){background:#1a1a1a33}
+:where(:root[data-theme=light]) .days [aria-current]{box-shadow:0 0 15px #32009952;color:#1a1a1a}
+:where(:root[data-theme=light]) dialog{background-color:#efeff3f7}
+@media(max-width:680px){:where(:root[data-theme=light]) .hero{background:radial-gradient(ellipse 100% 48% at 50% 54%,#6d43ee54,transparent),linear-gradient(155deg,#e3e2e8bc,#efeff5bd 52%,#eae9f1c9)}
+}
+@media(prefers-reduced-motion:no-preference){:where(:root[data-theme=light]) .hero .primary:after,:where(:root[data-theme=light]) .telegram:after{background:linear-gradient(110deg,transparent 33%,#1a1a1a4d,transparent 67%)}
+}
+@media(prefers-reduced-transparency:reduce){:where(:root[data-theme=light]) .panel,:where(:root[data-theme=light]) #steps li,:where(:root[data-theme=light]) #cabinet,:where(:root[data-theme=light]) .hero,:where(:root[data-theme=light]) dialog{background-color:#efeff2}
+}
+:where(:root[data-theme=light]) #developer-hours .days b[aria-current]{box-shadow:0 0 19px #04956685;color:#003326}
+:where(:root[data-theme=light]) #developer-hours .days span[aria-current]{box-shadow:0 0 19px #99001570;color:#330009;background:#e8dbe0}
+:where(:root[data-theme=light]) #supportStatus[data-state=open]{color:#00996c}
+:where(:root[data-theme=light]) #supportStatus[data-state=off]{color:#99001a}
+:where(:root[data-theme=light]) #official-channel{background:radial-gradient(ellipse at 0 0,#3275c52b,transparent 65%),linear-gradient(135deg,#1a1a1a0b,#1a1a1a02),#eff0f4d9}
+:where(:root[data-theme=light]) #official-channel .channel-emblem{color:#001e33;background:linear-gradient(145deg,#095e90,#3979c9);border:1px solid #005f9980;box-shadow:inset 0 1px 2px #1a1a1a80,0 8px 26px #318bdf40}
+:where(:root[data-theme=light]) #official-channel .channel-kicker{color:#005399}
+:where(:root[data-theme=light]) #official-channel .channel-kicker span{color:#200099}
+:where(:root[data-theme=light]) #official-channel .channel-meta{color:#174882}
+:where(:root[data-theme=light]) #official-channel .channel-cta{color:#001d33;border-color:#00559955;background:linear-gradient(145deg,#3675ae55,#254b8255);box-shadow:inset 0 1px 1px #1a1a1a28,0 0 20px #00499920}
+:where(:root[data-theme=light]) #official-channel .channel-cta:hover{background:#35669a;border-color:#005899}
+@media(prefers-reduced-transparency:reduce){:where(:root[data-theme=light]) #official-channel{background:#ebedf1}
+}
+:root[data-theme=light] .landing .cover.orbit-scene{background:#101018!important;border-radius:24px;color:#f8f7ff}
+:root[data-theme=light] .lilac{color:#5a3fd0;background:none;-webkit-text-fill-color:currentColor}

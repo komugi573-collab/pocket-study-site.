@@ -1,0 +1,24 @@
+:root{--space-s:12px;--space-m:16px;--space-l:24px;--space-xl:56px;--dur:.2s;--ease:ease-out}
+/* 3.0: только дополнения, styles.css не изменён */
+.nx{margin-block:var(--space-xl)}
+.nx h2{margin-bottom:18px}
+.nx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--space-m)}
+.nx-card{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:var(--space-l);display:flex;flex-direction:column;gap:var(--space-s);align-items:flex-start}
+.nx details{border-bottom:1px solid var(--line)}
+.nx summary{cursor:pointer;padding:16px 0;font-weight:650;min-height:48px}
+.nx summary::marker{color:var(--purple)}
+.nx details p{padding-bottom:18px;max-width:68ch}
+.nx a:not(.btn),.nx-foot{text-decoration:underline;text-underline-offset:3px}
+:where(a,button,summary,input,textarea):focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.btn:active,button:not(.orbit-hit):active:not(:disabled){scale:.98}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+#themeBtn{min-height:44px;padding:8px 12px;font-size:13px}
+.nav a[aria-current]{color:var(--text)}
+.nav a[aria-current]:not(.btn){text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:2px;text-underline-offset:8px}
+@media(min-height:600px){html{scroll-padding-top:100px}header{position:sticky;top:0;z-index:20}}
+@supports(backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){header{background:#101018bf;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4)}:root[data-theme=light] header{background:#f6f5fbcc}}
+@media(prefers-reduced-transparency:reduce){header{background:var(--bg)}}
+@media(max-width:410px){.bar{gap:6px}.nav{gap:8px}#themeBtn{padding:6px 8px}}
+@media(prefers-reduced-motion:no-preference){.nx details[open] p{animation:nx-in var(--dur) var(--ease)}@keyframes nx-in{from{opacity:0;translate:0 -4px}}}
+:root[data-theme=light] .orbit-hit span{color:var(--text);text-shadow:none}
+.nx-err{color:var(--red);font-size:14px;margin:4px 0}.nx-err:empty{display:none}
