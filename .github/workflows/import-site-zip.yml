@@ -1,0 +1,61 @@
+name: Import site ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['POCKET_STUDY_ZBT_*.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: site-zip-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate and extract archive
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import pathlib, zipfile, tempfile, shutil, subprocess, os, stat
+          root = pathlib.Path.cwd()
+          before = os.environ.get('BEFORE', '')
+          if before and set(before) != {'0'}:
+              names = subprocess.check_output(['git','diff','--name-only','--diff-filter=AM',before,'HEAD'], text=True).splitlines()
+              archives = [root/n for n in names if '/' not in n and n.startswith('POCKET_STUDY_ZBT_') and n.endswith('.zip')]
+          else:
+              archives = list(root.glob('POCKET_STUDY_ZBT_*.zip'))
+          if len(archives) != 1:
+              raise SystemExit('Expected exactly one new site ZIP')
+          archive = archives[0]
+          with tempfile.TemporaryDirectory() as tmp:
+              dest = pathlib.Path(tmp)
+              with zipfile.ZipFile(archive) as z:
+                  if sum(i.file_size for i in z.infolist()) > 500*1024*1024:
+                      raise SystemExit('Archive too large')
+                  for i in z.infolist():
+                      p = pathlib.PurePosixPath(i.filename)
+                      if p.is_absolute() or '..' in p.parts or '\\' in i.filename or any(x in ('.git','.github') for x in p.parts) or stat.S_ISLNK(i.external_attr >> 16):
+                          raise SystemExit('Unsafe archive entry')
+                  z.extractall(dest)
+              source = dest / 'site' if (dest/'site'/'index.html').is_file() else dest
+              if not (source/'index.html').is_file():
+                  raise SystemExit('Missing index.html')
+              for p in source.rglob('*'):
+                  if p.is_file():
+                      target = root / p.relative_to(source)
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(p,target)
+          archive.unlink()
+          PY
+      - name: Commit imported website
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Import website ZIP"
+          git push origin HEAD:main
